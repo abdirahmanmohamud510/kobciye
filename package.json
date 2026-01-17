@@ -1,0 +1,28 @@
+{
+  "name": "charity-platform",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdirahmanDeveloper/charity-platform.git"
+  },
+  "keywords": [],
+  "author": "Abdirahman & Abdikarim",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AbdirahmanDeveloper/charity-platform/issues"
+  },
+  "homepage": "https://github.com/AbdirahmanDeveloper/charity-platform#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.4",
+    "nodemon": "^3.1.11"
+  }
+}
