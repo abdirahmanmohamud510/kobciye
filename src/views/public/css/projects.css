@@ -1,0 +1,10 @@
+/* =========================
+   PROJECTS HERO
+========================= */
+.projects-hero {
+    background: linear-gradient(
+        135deg,
+        #9d174d 0%,   /* deep pink/maroon */
+        #f472b6 100%  /* soft pink */
+    );
+}

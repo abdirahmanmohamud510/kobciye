@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin || Kobciye Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/src/views/public/css/admin.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <header>
+        <div class="navigation-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <nav class="side-bar">
+            <ul class="nav-links">
+                <li><a href="#dashboard" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="#donations"><i class="fa-solid fa-hand-holding-heart"></i> Donations</a></li>
+                <li><a href="#news"><i class="fa-solid fa-newspaper"></i> News</a></li>
+                <li><a href="#users"><i class="fa-solid fa-users"></i> Users</a></li>
+                <li><a href="#projects"><i class="fa-solid fa-folder-open"></i> Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="content-section" id="dashboard">
+
+    </section>
+    <!-- DONATIONS -->
+    <section class="content-section" id="donations">
+        <div class="donations-list lists">
+            <table class="donations-table" id="donations-table">
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Amount(Ksh)</th>
+                    <th>Project</th>
+                    <th>Payment method</th>
+                    <th>Date</th>
+                </tr>
+                <tr>
+                    <td>Abdirahman Mohamud Abdi</td>
+                    <td>3000</td>
+                    <td>Water</td>
+                    <td>Mpesa</td>
+                    <td>23 jan 2025</td>
+                </tr>
+                <tr>
+                    <td>Abdirahman Mohamud Abdi</td>
+                    <td>3000</td>
+                    <td>Mosque</td>
+                    <td>Card</td>
+                    <td>23 jan 2025</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+    <!-- NEWS -->
+    <section class="content-section" id="news">
+        <div class="add">
+            <button class="add-btn" id="addNews">Add News</button>
+        </div>
+        <div class="news-list lists">
+            <table class="news-table">
+                <tr>
+                    <th>News Title</th>
+                    <th>News Date</th>
+                    <th>Action</th>
+                </tr>
+    
+                <tr>
+                    <td>New borehole in Kakuma</td>
+                    <td>23 Jan 2026</td>
+                    <td>
+                        <button class="delete-btn">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>New borehole in Kakuma</td>
+                    <td>23 Jan 2026</td>
+                    <td>
+                        <button class="delete-btn">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="create-section create-news">
+            <div class="form">
+                <div class="form-title">
+                    <h2>Create News</h2>
+                </div>
+                <form id="createNewsForm">
+                    <input id="newstTitle" type="text" placeholder="News Title">
+                    <input id="content" type="text" placeholder="News Content">
+                    <input type="file" id="coverImage">
+                    <button type="submit">Create News</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- USERS -->
+    <section class="content-section" id="users">
+        <div class="lists users-list">
+            <table class="users-table">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+                <tr>
+                    <td>Abdirahman Mohamud Abdi</td>
+                    <td>abdirahmanmohamud510@gmail.com</td>
+                    <td>Admin</td>
+                </tr>
+                <tr>
+                    <td>Abdirahman Mohamud Abdi</td>
+                    <td>abdirahmanmohamud510@gmail.com</td>
+                    <td>User</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+    <!-- PROJECTS -->
+    <section class="content-section" id="projects">
+        <div class="add">
+            <button class="add-btn" id="addProject">Add Project</button>
+        </div>
+        <div class="list projects-lists">
+            <table class="projects-table">
+                <tr>
+                    <th>Project Title</th>
+                    <th>Goal amount(Ksh)</th>
+                    <th>Raised Amount(Ksh)</th>
+                    <th>status</th>
+                </tr>
+                <tr>
+                    <td>New mosque in Garisa</td>
+                    <td>25,355,350</td>
+                    <td>21,065,126</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>New bore hole in Garisa</td>
+                    <td>20,845,914</td>
+                    <td>21,065,126</td>
+                    <td>Completed</td>
+                </tr>
+            </table>
+        </div>
+        <div class="create-project create-section">
+            <div class="form">
+                <div class="form-title">
+                    <h2>Create Project</h2>
+                </div>
+                <form id="createProjectForm">
+                    <input id="projectTitle" type="text" placeholder="Project Title">
+                    <input id="projectDescription" type="text" placeholder="Project Description">
+                    <input id="goalAmount" type="number" placeholder="Goal Amount">
+                    <input type="file" id="coverImage">
+                    <button type="submit">Create Project</button>
+                </form>
+            </div>
+                    <!-- SUCCESS MESSAGE -->
+            <div class="success-message">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2>Project Created Successfully</h2>
+                <button class="ok-btn">OK</button>
+            </div>
+            <!-- ERROR MESSAGE -->
+            <div class="error-message">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <h2>Project Creation Failed</h2>
+                <button class="ok-error-btn">OK</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="/src/views/public/js/admin.js"></script>
+</body>
+</html>
