@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/views/public/css/payment.css">
+    <title>Payment || Kobciye Foundation</title>
+</head>
+<body>
+
+<!-- =========================
+     PAYMENT / DONATION SECTION
+========================= -->
+<section class="payment-section">
+
+    <!-- Donation Form -->
+    <form class="payment-form" id="paymentForm">
+
+        <!-- Form Title -->
+        <div class="form-title">
+            <h2>Make a Donation</h2>
+            <p>Your support helps change lives</p>
+        </div>
+
+        <!-- Donor Name -->
+        <div class="input-box">
+            <label for="donor">Name</label>
+            <input type="text" id="donor" placeholder="Enter your name" required>
+        </div>
+
+        <!-- Project -->
+        <div class="input-box">
+            <label for="project">Choose Project</label>
+            <select id="project" required>
+                <option value="">Choose project</option>
+                <option value="water">Water</option>
+                <option value="mosque">Mosque</option>
+                <option value="drug">Drug Awareness</option>
+                <option value="housing">Housing</option>
+                <option value="health">Health</option>
+                <option value="ramadan">Ramadan</option>
+            </select>
+        </div>
+
+        <!-- Amount -->
+        <div class="input-box">
+            <label>Amount (Ksh)</label>
+
+            <div class="amount-btns">
+                <button type="button" class="amount-btn">200</button>
+                <button type="button" class="amount-btn">500</button>
+                <button type="button" class="amount-btn">1000</button>
+                <button type="button" class="amount-btn">2000</button>
+            </div>
+
+            <input type="number" id="amount" placeholder="Enter amount" min="1" required>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="payment-options">
+            <label>
+                <input type="radio" name="paymentMethod" value="mpesa">
+                Mpesa
+            </label>
+
+            <label>
+                <input type="radio" name="paymentMethod" value="pesapal">
+                Card (Visa / Mastercard)
+            </label>
+        </div>
+
+        <!-- Mpesa Section -->
+        <div class="mpesa-payment">
+            <div class="input-box">
+                <label for="mpesaNumber">Mpesa Number</label>
+                <input type="tel" id="mpesaNumber" placeholder="07XXXXXXXX">
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <button class="payment-btn" type="submit">
+            Proceed to Payment
+        </button>
+
+    </form>
+</section>
+
+<script src="/src/views/public/js/payment.js"></script>
+</body>
+</html>

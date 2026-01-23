@@ -1,0 +1,143 @@
+/* =========================
+   PAYMENT SECTION
+========================= */
+.payment-section {
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================
+   PAYMENT FORM
+========================= */
+.payment-form {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 10px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+.form-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-title h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.form-title p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-box label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Inputs & Select */
+.input-box input,
+.input-box select {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #4e7bdb;
+    box-shadow: 0 0 0 3px rgba(78, 123, 219, 0.15);
+}
+
+/* =========================
+   AMOUNT BUTTONS
+========================= */
+.amount-btns {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.amount-btn {
+    padding: 0.5rem 1.3rem;
+    border-radius: 10px;
+    border: 1px solid #4e7bdb;
+    background: transparent;
+    color: #4e7bdb;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.amount-btn:hover {
+    background: #4e7bdb;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Active amount button (JS can toggle this) */
+.amount-btn.active {
+    background: #4e7bdb;
+    color: white;
+}
+
+/* Amount input */
+.amount {
+    margin-top: 0.5rem;
+}
+
+.payment-options{
+    font-size: x-large;
+    font-weight: bold;
+    display: flex;
+    gap: 3rem;
+}
+.payment-options input{
+    transform: scale(1.6);
+}
+.payment-options label{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.mpesa-payment{
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+.payment-btn{
+    padding: 1rem;
+    border: none;
+    background: #4e7bdb;
+    color: white;
+    font-size: x-large;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.4s;
+}
+.payment-btn:hover{
+    background: #0051ff;
+}
+/* =========================
+   RESPONSIVE
+========================= */
