@@ -1,0 +1,97 @@
+include ../layout/_head
+
+body
+  include ../partials/_navbar
+
+  block content
+    //- BLOG HERO
+    section.hero.blog-hero
+      .hero-content.blog-hero-content
+        .hero-txt
+          h1 Latest BLOG posts
+          p Stories, updates, and insights from Kobciye Foundation
+
+    //- BLOG SECTION
+    section.blog-section
+      .blog-container
+        article.blog-card
+          .blog-img
+            img.blog-img(src="/images/hero.png" alt="blog image")
+          .blog-content
+            h2.blog-title Clean Water Changes Everything
+            p.blog-script Access to clean water has transformed lives in Kakuma. Learn how one borehole is bringing hope to thousands of families.
+            .blogDate
+              span
+                i.fa-regular.fa-calendar
+                |  Jan 15, 2026
+            a.read-more(href="/blog-modal") Read More
+
+        article.blog-card
+          .blog-img
+            img.blog-img(src="/images/blog-hero.png" alt="blog image")
+          .blog-content
+            h2.blog-title Clean Water Changes Everything
+            p.blog-script Access to clean water has always been a major challenge for the residents of Kakuma. Families had to walk several kilometers every day just to fetch water from contaminated sources, putting children and women at risk of waterborne diseases. The recent initiative by the Kobciye Foundation is changing that. The foundation recently installed a new borehole in the heart of the community, providing safe and reliable water for thousands of people. The project was planned in consultation with local leaders to ensure maximum impact and accessibility. Local schools have already reported a significant improvement in attendance. Children no longer spend hours collecting water and can focus on their studies. Teachers note that students appear healthier and more energetic since the borehole began operating. The borehole has also created indirect economic benefits. Families now spend less money on buying water from private vendors, allowing them to invest in other essential needs like food, healthcare, and small businesses. Women, in particular, have more time to engage in income-generating activities. Kobciye Foundation plans to expand the project to neighboring areas in the coming months. The success of this borehole demonstrates the transformative power of access to clean water and how small interventions can create lasting change for an entire community.
+            .blogDate
+              span
+                i.fa-regular.fa-calendar
+                |  Jan 15, 2026
+            a.read-more(href="/blog-modal") Read More
+
+        article.blog-card
+          .blog-img
+            img.blog-img(src="/images/hero.png" alt="blog image")
+          .blog-content
+            h2.blog-title Clean Water Changes Everything
+            p.blog-script Access to clean water has transformed lives in Kakuma. Learn how one borehole is bringing hope to thousands of families.
+            .blogDate
+              span
+                i.fa-regular.fa-calendar
+                |  Jan 15, 2026
+            a.read-more(href="/blog-modal") Read More
+
+        article.blog-card
+          .blog-img
+            img.blog-img(src="/images/hero.png" alt="blog image")
+          .blog-content
+            h2.blog-title Clean Water Changes Everything
+            p.blog-script Access to clean water has transformed lives in Kakuma. Learn how one borehole is bringing hope to thousands of families.
+            .blogDate
+              span
+                i.fa-regular.fa-calendar
+                |  Jan 15, 2026
+            a.read-more(href="/blog-modal") Read More
+
+    //- TESTIMONIALS
+    section.testimonials
+      h1.section-title What People Say
+      .testimonial-cards
+        .testimonial-card
+          p "Kobciye helped my community get clean water. Truly life-changing!"
+          h3 - Amina, Nairobi
+        .testimonial-card
+          p "Volunteering here taught me the value of giving back."
+          h3 - John, Volunteer
+
+    //- IMPACTS
+    section.impact-stats
+      .stat
+        h2 200+
+        p Communities Served
+      .stat
+        h2 50+
+        p Projects Completed
+      .stat
+        h2 500+
+        p Volunteers Engaged
+
+    //- CALL ON ACTION
+    section.get-involved
+      h1 Rady to Make a Difference ?
+      h3 Your Contribution Can Change Lives. Join Us Today
+      a.get-involved-btn(href="/payment") Get Involved
+
+  include ../partials/_footer
+
+  script(src="/js/main.js")
+  script(src="/js/blog.js")

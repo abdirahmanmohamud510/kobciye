@@ -1,0 +1,19 @@
+header
+  .logo
+  .navigation-btn
+    i.fa-solid.fa-bars
+  nav
+    ul.nav-links
+      li
+        a(href="/" class=activePage === 'home' ? 'active' : '') Home
+      li
+        a(href="/about" class=activePage === 'about' ? 'active' : '') About Us
+      li
+        a(href="/projects" class=activePage === 'projects' ? 'active' : '') Projects
+      li
+        a(href="/blog" class=activePage === 'blog' ? 'active' : '') Blog
+      li
+        a(href="/contact" class=activePage === 'contact' ? 'active' : '') Contact Us
+  .header-btns
+    button.donate-btn Donate Now
+    a.login-btn(href="/login") Login

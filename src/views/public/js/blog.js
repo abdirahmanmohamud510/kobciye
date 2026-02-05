@@ -2,7 +2,7 @@ const blogImg = document.querySelectorAll(".blog-img");
 const blogTitle = document.querySelectorAll(".blog-title");
 const blogScript = document.querySelectorAll(".blog-script");
 const blogCard = document.querySelectorAll(".blog-card");
-// ---------- PAGE 1: BLOG LIST PAGE ----------
+// ---------- BLOG LIST PAGE ----------
 const readMoreBtn = document.querySelectorAll(".read-more");
 
 if (readMoreBtn.length > 0) {
@@ -20,12 +20,12 @@ if (readMoreBtn.length > 0) {
 
             localStorage.setItem("blogs", JSON.stringify([blogData]));
 
-            window.location.href = "blog-modal.html";
+            window.location.href = "blog-modal";
         });
     });
 }
 
-// ---------- PAGE 2: BLOG MODAL PAGE ----------
+// ---------- BLOG MODAL PAGE ----------
 const modalSection = document.querySelector(".blog-modal-section");
 
 if (modalSection) {

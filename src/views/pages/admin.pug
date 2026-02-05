@@ -1,0 +1,157 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Admin || Kobciye Foundation
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css")
+    link(rel="stylesheet" href="/css/admin.css")
+  body
+    //- SIDEBAR
+    header
+      .navigation-btn
+        i.fa-solid.fa-bars
+      nav.side-bar
+        ul.nav-links
+          li
+            a.active(href="#dashboard")
+              i.fa-solid.fa-gauge
+              |  Dashboard
+          li
+            a(href="#donations")
+              i.fa-solid.fa-hand-holding-heart
+              |  Donations
+          li
+            a(href="#news")
+              i.fa-solid.fa-newspaper
+              |  News
+          li
+            a(href="#users")
+              i.fa-solid.fa-users
+              |  Users
+          li
+            a(href="#projects")
+              i.fa-solid.fa-folder-open
+              |  Projects
+
+    //- DASHBOARD
+    section.content-section#dashboard
+
+    //- DONATIONS
+    section.content-section#donations
+      .donations-list.lists
+        table.donations-table#donations-table
+          tr
+            th Donor Name
+            th Amount(Ksh)
+            th Project
+            th Payment method
+            th Date
+          tr
+            td Abdirahman Mohamud Abdi
+            td 3000
+            td Water
+            td Mpesa
+            td 23 jan 2025
+          tr
+            td Abdirahman Mohamud Abdi
+            td 3000
+            td Mosque
+            td Card
+            td 23 jan 2025
+
+    //- NEWS
+    section.content-section#news
+      .add
+        button.add-btn#addNews Add News
+      .news-list.lists
+        table.news-table
+          tr
+            th News Title
+            th News Date
+            th Action
+
+          tr
+            td New borehole in Kakuma
+            td 23 Jan 2026
+            td
+              button.delete-btn
+                i.fa-solid.fa-trash
+                |  Delete
+          tr
+            td New borehole in Kakuma
+            td 23 Jan 2026
+            td
+              button.delete-btn
+                i.fa-solid.fa-trash
+                |  Delete
+      .create-section.create-news
+        .form
+          .form-title
+            h2 Create News
+          form#createNewsForm
+            input#newstTitle(type="text" placeholder="News Title")
+            input#content(type="text" placeholder="News Content")
+            input#coverImage(type="file")
+            button(type="submit") Create News
+
+    //- USERS
+    section.content-section#users
+      .lists.users-list
+        table.users-table
+          tr
+            th Name
+            th Email
+            th Role
+          tr
+            td Abdirahman Mohamud Abdi
+            td abdirahmanmohamud510@gmail.com
+            td Admin
+          tr
+            td Abdirahman Mohamud Abdi
+            td abdirahmanmohamud510@gmail.com
+            td User
+
+    //- PROJECTS
+    section.content-section#projects
+      .add
+        button.add-btn#addProject Add Project
+      .list.projects-lists
+        table.projects-table
+          tr
+            th Project Title
+            th Goal amount(Ksh)
+            th Raised Amount(Ksh)
+            th status
+          tr
+            td New mosque in Garisa
+            td 25,355,350
+            td 21,065,126
+            td Active
+          tr
+            td New bore hole in Garisa
+            td 20,845,914
+            td 21,065,126
+            td Completed
+      .create-project.create-section
+        .form
+          .form-title
+            h2 Create Project
+          form#createProjectForm
+            input#projectTitle(type="text" placeholder="Project Title")
+            input#projectDescription(type="text" placeholder="Project Description")
+            input#goalAmount(type="number" placeholder="Goal Amount")
+            input#coverImage(type="file")
+            button(type="submit") Create Project
+        //- SUCCESS MESSAGE
+        .success-message
+          i.fa-solid.fa-circle-check
+          h2 Project Created Successfully
+          button.ok-btn OK
+        //- ERROR MESSAGE
+        .error-message
+          i.fa-solid.fa-circle-xmark
+          h2 Project Creation Failed
+          button.ok-error-btn OK
+
+    script(src="/js/admin.js")
