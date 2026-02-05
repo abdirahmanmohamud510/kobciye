@@ -70,3 +70,24 @@ createNewsSection.addEventListener("click", (e) => {
         createNewsSection.classList.remove("active");
     }
 });
+const ctx = document.getElementById("donationsChart");
+
+new Chart(ctx, {
+  type: "bar",
+  data: {
+    labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    datasets: [{
+      data: [500,650,700,800,900,850,1000,1100,950,1200,1300,1500],
+      backgroundColor: "#097ef4",
+      maxBarThickness: 40
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+

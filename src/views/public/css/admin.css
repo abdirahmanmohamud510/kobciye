@@ -71,7 +71,48 @@ header{
 .content-section.active {
     display: block;
 }
+/* ==============
+    DASHBOARD
+================ */
+.dh-container{
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 1.5rem;
+}
+.dh-card{
+    width: 400px;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.dh-card-top{
+    display: flex;
+    align-items: baseline;
+    border-bottom: 1px solid #a2a2a2;
+    padding: 1rem;
+}
+.dh-card-bottom{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.users-dh-card{
+    background: #0389f6;
+    color: white;
+}
 
+.donations-dh-card{
+    background: #bd03f6;
+    color: white;
+}
+.projects-dh-card{
+    background: #f603a5;
+    color: white;
+}
 /* ======================
    DONATIONS
 ====================== */
@@ -328,7 +369,11 @@ tr:nth-child(odd):not(:first-child) {
 .ok-error-btn:hover {
     background: #b91c1c;
 }
-
+.db-card {
+    width: 500px;
+    height: 500px;
+  }
+  
 /* =====================
 MEDIA QUERIES
 ====================== */

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin || Kobciye Foundation</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="/src/views/public/css/admin.css">
 </head>
 <body>
@@ -26,7 +27,47 @@
 
     <!-- DASHBOARD -->
     <section class="content-section" id="dashboard">
+        <div class="dashboard-header">
+            <div class="dh-container">
+                <div class="dh-card users-dh-card">
+                    <div class="dh-card-top">
+                        <h3>Total Users</h3>
+                    </div>
+                    <div class="dh-card-bottom">
+                        <p>12,659</p>
+                        <p><i class="fa-solid fa-users"></i></p>
+                    </div>
+                </div>
 
+                <div class="dh-card projects-dh-card">
+                    <div class="dh-card-top">
+                        <h3>Active Projects</h3>
+                    </div>
+                    <div class="dh-card-bottom">
+                        <p>12</p>
+                        <p><i class="fa-solid fa-folder"></i></p>
+                    </div>
+                </div>
+
+                <div class="dh-card donations-dh-card">
+                    <div class="dh-card-top">
+                        <h3>Total Donations</h3>
+                    </div>
+                    <div class="dh-card-bottom">
+                        <p>12,659</p>
+                        <p><i class="fa-solid fa-dollar"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-btom">
+            <div class="db-container">
+                <db class="db-card">
+                    <h2>Students Overview</h2>
+                    <canvas id="donationsChart" width="500" height="500"></canvas>
+                </db>
+            </div>
+        </div>
     </section>
     <!-- DONATIONS -->
     <section class="content-section" id="donations">
