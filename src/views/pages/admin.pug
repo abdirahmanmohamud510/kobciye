@@ -46,19 +46,15 @@ html(lang="en")
             th Amount(Ksh)
             th Project
             th Payment method
-            th Date
-          tr
-            td Abdirahman Mohamud Abdi
-            td 3000
-            td Water
-            td Mpesa
-            td 23 jan 2025
-          tr
-            td Abdirahman Mohamud Abdi
-            td 3000
-            td Mosque
-            td Card
-            td 23 jan 2025
+            th Status
+
+          each item in donations
+            tr
+              td= item.donor
+              td= item.amount
+              td= item.project
+              td= item.paymentMethod
+              td= item.status
 
     //- NEWS
     section.content-section#news
@@ -68,32 +64,42 @@ html(lang="en")
         table.news-table
           tr
             th News Title
-            th News Date
+            th Date
             th Action
+          each item in news
+            tr
+              td= item.title
+              td= item.createdAt ? item.createdAt.toDateString() : 'No Date'
+              td
+                button.delete-btn(data-id=item._id)
+                  i.fa-solid.fa-trash
+                  |  Delete
 
-          tr
-            td New borehole in Kakuma
-            td 23 Jan 2026
-            td
-              button.delete-btn
-                i.fa-solid.fa-trash
-                |  Delete
-          tr
-            td New borehole in Kakuma
-            td 23 Jan 2026
-            td
-              button.delete-btn
-                i.fa-solid.fa-trash
-                |  Delete
-      .create-section.create-news
-        .form
-          .form-title
-            h2 Create News
-          form#createNewsForm
-            input#newstTitle(type="text" placeholder="News Title")
-            input#content(type="text" placeholder="News Content")
-            input#coverImage(type="file")
-            button(type="submit") Create News
+    .create-section.create-news
+      .form
+        .form-title
+          h2 Create News
+        form#createNewsForm
+          input#title(type="text" name="title" placeholder="News Title" required)
+          input#content(type="text" name="content" placeholder="News Content" required)
+          //- Change from text input to dropdown
+          select#project(name="project" required)
+            option(value="" disabled selected) Select Project
+            each project in projects
+              option(value=project._id)= project.title
+          input#image(type="file" name="image" accept="image/*" required)
+          button(type="submit") Create News
+
+      .success-message#newsSuccessMessage
+        i.fa-solid.fa-circle-check
+        h2 News Created Successfully
+        button.ok-btn OK
+
+      //- ERROR MESSAGE
+      .error-message#newsErrorMessage
+        i.fa-solid.fa-circle-xmark
+        h2 News Creation Failed
+        button.ok-error-btn OK
 
     //- USERS
     section.content-section#users
@@ -103,14 +109,13 @@ html(lang="en")
             th Name
             th Email
             th Role
-          tr
-            td Abdirahman Mohamud Abdi
-            td abdirahmanmohamud510@gmail.com
-            td Admin
-          tr
-            td Abdirahman Mohamud Abdi
-            td abdirahmanmohamud510@gmail.com
-            td User
+          
+          each item in users
+            tr
+              td= item.name
+              td= item.email
+              td= item.role
+
 
     //- PROJECTS
     section.content-section#projects
@@ -123,33 +128,29 @@ html(lang="en")
             th Goal amount(Ksh)
             th Raised Amount(Ksh)
             th status
-          tr
-            td New mosque in Garisa
-            td 25,355,350
-            td 21,065,126
-            td Active
-          tr
-            td New bore hole in Garisa
-            td 20,845,914
-            td 21,065,126
-            td Completed
+          each project in projects
+            tr
+              td= project.title
+              td= project.goalAmount
+              td= project.raisedAmount
+              td= project.status
       .create-project.create-section
         .form
           .form-title
             h2 Create Project
           form#createProjectForm
-            input#projectTitle(type="text" placeholder="Project Title")
-            input#projectDescription(type="text" placeholder="Project Description")
-            input#goalAmount(type="number" placeholder="Goal Amount")
-            input#coverImage(type="file")
+            input#title(type="text" name="title" placeholder="Project Title" required)
+            input#description(type="text" name="description" placeholder="Project Description" required)
+            input#goalAmount(type="number" name="goalAmount" placeholder="Goal Amount" required)
+            input#coverImage(type="file" name="image" accept="image/*" required)
             button(type="submit") Create Project
         //- SUCCESS MESSAGE
-        .success-message
+        .success-message#projectSuccessMessage
           i.fa-solid.fa-circle-check
           h2 Project Created Successfully
           button.ok-btn OK
         //- ERROR MESSAGE
-        .error-message
+        .error-message#projectErrorMessage
           i.fa-solid.fa-circle-xmark
           h2 Project Creation Failed
           button.ok-error-btn OK

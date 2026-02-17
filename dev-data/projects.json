@@ -15,7 +15,8 @@
     "goalAmount": 3000,
     "raisedAmount": 800,
     "status": "active",
-    "createdBy": "650000000000000000000001"
+    "createdBy": "650000000000000000000001",
+    "coverImage": "user-2.jpeg"
   },
   {
     "_id": "651000000000000000000003",

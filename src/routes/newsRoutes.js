@@ -1,13 +1,19 @@
 const express = require("express");
 const newsController = require("../controllers/newsController.js");
 const { protect, restrictTo } = require("../middleware/authMiddlewares");
+const upload = require("../middleware/newsUpload.js");
 
 const router = express.Router();
 
 router
   .route("/")
   .get(newsController.getAllNews)
-  .post(protect, restrictTo("admin"), newsController.createNews);
+  .post(
+    protect, 
+    restrictTo("admin"),
+    upload.single("image"),
+    newsController.createNews
+  );
 
 router
   .route("/:id")

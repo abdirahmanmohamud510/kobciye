@@ -1,143 +1,243 @@
-/* =========================
-   PAYMENT SECTION
-========================= */
-.payment-section {
-    padding: 4rem 2rem;
-    display: flex;
-    justify-content: center;
-}
-
-/* =========================
-   PAYMENT FORM
-========================= */
-.payment-form {
-    width: 100%;
-    max-width: 500px;
-    background: white;
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: rgba(0, 0, 0, 0.12) 0px 10px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.8rem;
-}
-.form-title {
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.form-title h2 {
-    font-size: 1.8rem;
-    margin-bottom: 0.3rem;
-}
-
-.form-title p {
-    color: #666;
-    font-size: 0.95rem;
-}
-
-/* =========================
-   INPUT BOX
-========================= */
-.input-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.input-box label {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #444;
-}
-
-/* Inputs & Select */
-.input-box input,
-.input-box select {
-    padding: 0.8rem 1rem;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.input-box input:focus,
-.input-box select:focus {
-    border-color: #4e7bdb;
-    box-shadow: 0 0 0 3px rgba(78, 123, 219, 0.15);
-}
-
-/* =========================
-   AMOUNT BUTTONS
-========================= */
-.amount-btns {
-    display: flex;
-    gap: 0.7rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.5rem;
-}
-
-.amount-btn {
-    padding: 0.5rem 1.3rem;
-    border-radius: 10px;
-    border: 1px solid #4e7bdb;
-    background: transparent;
-    color: #4e7bdb;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.amount-btn:hover {
-    background: #4e7bdb;
-    color: white;
-    transform: scale(1.05);
-}
-
-/* Active amount button (JS can toggle this) */
-.amount-btn.active {
-    background: #4e7bdb;
-    color: white;
-}
-
-/* Amount input */
-.amount {
-    margin-top: 0.5rem;
-}
-
-.payment-options{
-    font-size: x-large;
-    font-weight: bold;
-    display: flex;
-    gap: 3rem;
-}
-.payment-options input{
-    transform: scale(1.6);
-}
-.payment-options label{
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-}
-.mpesa-payment{
-    display: none;
-    flex-direction: column;
-    gap: 1rem;
-}
-.payment-btn{
-    padding: 1rem;
-    border: none;
-    background: #4e7bdb;
-    color: white;
-    font-size: x-large;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .payment-form {
+    width: 100%;
+    max-width: 550px;
+  }
+  
+  .form {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  
+  .form h2 {
+    color: #1f2937;
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-align: center;
+  }
+  
+  label {
+    display: block;
+    color: #374151;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  label:first-of-type {
+    margin-top: 0;
+  }
+  
+  select,
+  input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e5e7eb;
     border-radius: 10px;
-    font-weight: bold;
-    transition: 0.4s;
-}
-.payment-btn:hover{
-    background: #0051ff;
-}
-/* =========================
-   RESPONSIVE
-========================= */
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  
+  select:focus,
+  input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  /* Payment Methods */
+  .payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .payment-option {
+    position: relative;
+  }
+  
+  .payment-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .payment-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    margin: 0;
+    gap: 10px;
+  }
+  
+  .payment-option label:hover {
+    border-color: #667eea;
+    background: #f9fafb;
+  }
+  
+  .payment-option input[type="radio"]:checked + label {
+    border-color: #667eea;
+    background: #eef2ff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .payment-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+  
+  .payment-option input[type="radio"]:checked + label .payment-icon {
+    background: #667eea;
+    color: white;
+  }
+  
+  .payment-icon i {
+    font-size: 24px;
+    color: #6b7280;
+    transition: all 0.3s ease;
+  }
+  
+  .payment-option input[type="radio"]:checked + label .payment-icon i {
+    color: white;
+  }
+  
+  .payment-option label span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+  }
+  
+  /* Amount Buttons */
+  .amount-btns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .amount-btn {
+    padding: 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    color: #374151;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .amount-btn:hover {
+    border-color: #667eea;
+    background: #f9fafb;
+    transform: translateY(-2px);
+  }
+  
+  .amount-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Pay Button */
+  .payBtn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .payBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  }
+  
+  .payBtn:active {
+    transform: translateY(0);
+  }
+  
+  .payBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .payBtn i {
+    font-size: 16px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .form {
+      padding: 30px 25px;
+    }
+  
+    .form h2 {
+      font-size: 24px;
+    }
+  
+    .payment-methods {
+      grid-template-columns: 1fr;
+    }
+  
+    .amount-btns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    body {
+      padding: 10px;
+    }
+  
+    .form {
+      padding: 25px 20px;
+    }
+  
+    .amount-btns {
+      grid-template-columns: 1fr;
+    }
+  }

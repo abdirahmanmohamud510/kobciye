@@ -28,7 +28,7 @@ const newsSchema = new mongoose.Schema(
       required: true,
     },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("News", newsSchema);

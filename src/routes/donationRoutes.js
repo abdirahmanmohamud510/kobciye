@@ -4,11 +4,19 @@ const { protect, restrictTo } = require("../middleware/authMiddlewares");
 
 const router = express.Router();
 
+// All routes require authentication
 router.use(protect);
 
-router.route("/").post(donationController.createDonation);
-router.route("/me").get(donationController.getMyDonations);
+// Initialize payment (for logged-in users)
+router.post("/initialize-payment", donationController.initializePayment);
 
-router.route("/").get(restrictTo("admin"), donationController.getAllDonations);
+// Verify payment after Paystack redirect
+router.get("/verify-payment/:reference", donationController.verifyPayment);
+
+// Get my donations (logged-in user)
+router.get("/me", donationController.getMyDonations);
+
+// Get all donations (admin only)
+router.get("/", restrictTo("admin"), donationController.getAllDonations);
 
 module.exports = router;

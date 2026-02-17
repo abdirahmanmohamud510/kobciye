@@ -12,16 +12,43 @@ body
           h3 See how we are transforming lives through impactful initiatives
 
     //- PROJECTS SECTION
-    section.projects-section
-      .projects-container
-        .project-card
-          .project-img
-            img(src="/images/hero.png" alt="project-image")
-          .card-content
-            p.project Water
-            h2.project-title#project-title New BoreHole in Kakuma Districts
-            p.project-desc#project-desc Kobciye foundation launches new waterborehole in kakuma district. Tthis water borehole provides water to more then 5000 people that been strugling lack of watter last 7 years. Your donations can make a change through kobciye foundation.
-            button.donate-btn DonateNow
+  section.projects-section
+    h1 Ongoing Projects
+    .projects-container
+      if ongoingProjects.length > 0
+        each project in ongoingProjects
+          .project-card
+            .project-img
+              img(src=project.image ? `/uploads/projects/${project.image}` : "")
+            .card-content
+              p.project.active-status= project.status
+              h2.project-title= project.title
+              p.project-desc= project.description
+              .goal-raised
+                p.goal-amount= project.goalAmount
+                p.raised-amount= project.raisedAmount
+              a.donate-btn(href="/payment") Donate Now
+      else
+        p No active projects available.
+
+    h1 Completed Projects
+    .projects-container
+      if completedProjects.length > 0
+        each project in completedProjects
+          .project-card.completed
+            .project-img
+              img(src=project.image ? `/uploads/projects/${project.image}` : "")
+            .card-content
+              p.project.completed-status= project.status
+              h2.project-title= project.title
+              p.project-desc= project.description
+              .goal-raised
+                p.goal-amount= project.goalAmount
+                p.raised-amount= project.raisedAmount
+              button.donate-btn(disabled) Completed
+      else
+        p No completed projects available.
+
 
     //- TESTIMONIALS
     section.testimonials

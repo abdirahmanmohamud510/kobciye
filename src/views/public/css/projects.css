@@ -2,9 +2,42 @@
    PROJECTS HERO
 ========================= */
 .projects-hero {
-    background: linear-gradient(
-        135deg,
-        #9d174d 0%,   /* deep pink/maroon */
-        #f472b6 100%  /* soft pink */
-    );
+  background: linear-gradient(
+    135deg,
+    #9d174d 0%,
+    /* deep pink/maroon */ #f472b6 100% /* soft pink */
+  );
+}
+
+.projects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.projects-container {
+  display: flex;
+  gap: 5rem;
+  flex-direction: row;
+}
+
+.projects-section h1 {
+  text-align: center;
+  color: #555;
+  font-size: 48px;
+}
+
+.goal-raised {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.goal-amount,
+.raised-amount {
+  color: white;
+  background: #555;
+  font-weight: bold;
+  padding: 5px;
+  border-radius: 10px;
 }

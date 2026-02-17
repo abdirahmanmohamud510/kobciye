@@ -11,11 +11,14 @@ html(lang="en")
       p Please login to your account
       .input-box
         label(for="username") Username:
-        input(type="text" id="username")
+        input(type="text" id="email")
       .input-box
         label(for="password") Password:
         input(type="password" id="password")
       button.auth-btn(type="submit") Login
       p.switch
         | Don't have an account? 
-        a(href="signup.html") Sign Up
+        a(href="signup") Sign Up
+
+    
+  script(src="/js/login.js")

@@ -1,10 +1,22 @@
+const axios = require("axios")
 const Donation = require("../models/Donation");
 const Project = require("../models/Project");
+require("dotenv").config();
 
-exports.createDonation = async (req, res) => {
+// Initialize Paystack payment
+exports.initializePayment = async (req, res) => {
   try {
-    const { amount, project, paymentMethod } = req.body;
-    // 1. Check if project exist
+    const { project, amount, paymentMethod } = req.body;
+
+    // Validate input
+    if (!project || !amount) {
+      return res.status(400).json({
+        status: 'fail',
+        message: 'Please provide project and amount',
+      });
+    }
+
+    // Check if project exists and is active
     const projectDoc = await Project.findById(project);
     if (!projectDoc || projectDoc.status !== "active") {
       return res.status(404).json({
@@ -12,36 +24,126 @@ exports.createDonation = async (req, res) => {
         message: "Project not available for donation",
       });
     }
-    // 2. Create Donation (simulate payment success)
-    const donation = await Donation.create({
-      amount,
-      project,
-      paymentMethod,
-      donor: req.user.id,
-      status: "success",
-    });
-    // 3. Update project raisedAmount
-    projectDoc.raisedAmount += amount;
-    // 4.Auto-complete if project goal is reached
-    if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
-      projectDoc.status = "completed";
+
+    // Convert amount to kobo 
+    const amountInKobo = amount * 100;
+
+    // Initialize Paystack transaction
+    const paystackResponse = await axios.post(
+      'https://api.paystack.co/transaction/initialize',
+      {
+        email: req.user.email, // User's email from JWT
+        amount: amountInKobo,
+        currency: 'KES',
+        metadata: {
+          donor: req.user.id,
+          donorName: req.user.name,
+          project: project,
+          projectTitle: projectDoc.title,
+        },
+        callback_url: `${process.env.FRONTEND_URL}/payment/success`,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+
+    if (paystackResponse.data.status) {
+      // Save pending donation to database
+      await Donation.create({
+        donor: req.user.id,
+        project: project,
+        amount: amount,
+        paymentMethod: paymentMethod,
+        reference: paystackResponse.data.data.reference,
+        status: 'pending',
+      });
+
+      res.status(200).json({
+        status: 'success',
+        authorizationUrl: paystackResponse.data.data.authorization_url,
+        reference: paystackResponse.data.data.reference,
+      });
+    } else {
+      res.status(400).json({
+        status: 'fail',
+        message: 'Payment initialization failed',
+      });
     }
-
-    await projectDoc.save();
-
-    res.status(200).json({
-      status: "success",
-      data: donation,
-    });
-  } catch (err) {
+  } catch (error) {
+    console.error('Paystack initialization error:', error);
     res.status(500).json({
-      status: "error",
-      message: err.message,
+      status: 'error',
+      message: error.message,
     });
   }
 };
 
-// Get My donation Currentt logged in user
+// Verify payment and complete donation
+exports.verifyPayment = async (req, res) => {
+  try {
+    const { reference } = req.params;
+
+    // Verify transaction with Paystack
+    const paystackResponse = await axios.get(
+      `https://api.paystack.co/transaction/verify/${reference}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        },
+      }
+    );
+
+    if (paystackResponse.data.data.status === 'success') {
+      // Find the pending donation
+      const donation = await Donation.findOne({ reference: reference });
+      
+      if (!donation) {
+        return res.status(404).json({
+          status: 'fail',
+          message: 'Donation not found',
+        });
+      }
+
+      // Update donation status
+      donation.status = 'success';
+      await donation.save();
+
+      // Update project raised amount
+      const projectDoc = await Project.findById(donation.project);
+      projectDoc.raisedAmount += donation.amount;
+
+      // Auto-complete if project goal is reached
+      if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
+        projectDoc.status = "completed";
+      }
+
+      await projectDoc.save();
+
+      res.status(200).json({
+        status: 'success',
+        message: 'Payment verified successfully',
+        data: donation,
+      });
+    } else {
+      res.status(400).json({
+        status: 'fail',
+        message: 'Payment verification failed',
+      });
+    }
+  } catch (error) {
+    console.error('Payment verification error:', error);
+    res.status(500).json({
+      status: 'error',
+      message: error.message,
+    });
+  }
+};
+
+// Get My donations (Current logged in user)
 exports.getMyDonations = async (req, res) => {
   try {
     const donations = await Donation.find({ donor: req.user.id }).populate(

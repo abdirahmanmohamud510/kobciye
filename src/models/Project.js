@@ -30,7 +30,7 @@ const projectSchema = new mongoose.Schema(
       default: "active",
     },
 
-    coverImage: {
+    image: {
       type: String,
     },
 

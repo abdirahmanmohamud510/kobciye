@@ -2,6 +2,7 @@ include ../layout/_head
 
 body
   include ../partials/_navbar
+    
 
   block content
     //- HERO SECTION
@@ -13,15 +14,19 @@ body
 
     section.projects-section
       .projects-container
-        .project-card
-          .project-img
-            img(src="/images/hero.png" alt="project-image")
-          .card-content
-            p.project Water
-            h2.project-title#project-title New BoreHole in Kakuma Districts
-            p.project-desc#project-desc Kobciye foundation launches new waterborehole in kakuma district. Tthis water borehole provides water to more then 5000 people that been strugling lack of watter last 7 years. Your donations can make a change through kobciye foundation.
-            button.donate-btn Donate Now
-
+        each project in ongoingProjects
+          .project-card
+            .project-img
+              img(src=project.image ? `/uploads/projects/${project.image}` : "")
+            .card-content
+              p.project.active-status= project.status
+              h2.project-title= project.title
+              p.project-desc= project.description
+              .goal-raised
+                p.goal-amount= project.goalAmount
+                p.raised-amount= project.raisedAmount
+              button.donate-btn Donate Now
+        
     //- TESTIMONIALS
     section.testimonials
       h1.section-title What People Say
