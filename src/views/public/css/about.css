@@ -1,13 +1,32 @@
 /* =========================
    ABOUT HERO
 ========================= */
-.about-hero{
-    background: linear-gradient(
-        135deg,
-        #1e3a8a 0%,   /* deep blue */
-        #3b82f6 100%  /* sky blue */
-    );
-}
+.about-hero {
+    position: relative;
+    background-image: url("/images/home-hero.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+  }
+  
+  .about-hero * {
+    position: relative;
+    z-index: 2;
+  }
 
 /* =========================
    ABOUT US SECTION

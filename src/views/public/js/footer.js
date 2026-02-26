@@ -27,6 +27,7 @@ footerNewsletterForm?.addEventListener('submit', async (e) => {
 
     if (response.ok) {
       footerNewsletterModal.style.display = 'flex';
+      footerNewsletterError.style.display = 'none'
       footerNewsletterSuccess.style.display = 'flex';
       footerNewsletterForm.reset();
     } else {
@@ -35,6 +36,7 @@ footerNewsletterForm?.addEventListener('submit', async (e) => {
         alert('This email is already subscribed to our newsletter!');
       } else {
         footerNewsletterModal.style.display = 'flex';
+      footerNewsletterSuccess.style.display = 'none';
         footerNewsletterError.style.display = 'flex';
       }
     }

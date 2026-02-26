@@ -673,11 +673,30 @@ section {
 }
 
 .home-hero {
-  background: linear-gradient(
-    135deg,
-    #0f766e 0%,
-    /* teal */ #22c55e 100% /* green */
-  );
+  position: relative;
+  background-image: url("/images/home-hero.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.home-hero * {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
@@ -686,21 +705,9 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   position: relative;
   width: 100%;
   height: 60vh;
-}
-/* Overlay to make text readable */
-.hero-content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom right,
-    rgba(0, 0, 0, 0.5),
-    rgba(0, 0, 0, 0.2)
-  );
 }
 
 .hero-txt {
@@ -728,37 +735,55 @@ section {
 /* =========================
    PROJECTS SECTION
 ========================= */
-.projects {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-.projects h1 {
-  font-size: 3rem;
+.home-project-card {
   position: relative;
-  width: fit-content;
-  color: #484747;
+  width: 300px;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  display: block;
+  color: inherit;
 }
 
-.projects h1::after {
-  content: "";
+.home-project-img {
   width: 100%;
-  background: #4e7bdb;
+  height: 100%;
+}
+
+.home-project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bottom Overlay Content */
+.home-card-content {
   position: absolute;
-  top: 110%;
-  left: 0;
-  height: 6px;
-  border-radius: 0 0 10px 10px;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  color: white;
+  text-align: center;
 }
 
-/* Container holding project cards */
-.projects-container {
-  display: flex;
-  flex-wrap: wrap;
+.home-project-title {
+  margin: 0 0 10px;
+  font-size: 20px;
 }
 
+.donate-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #c2185b;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
 /* =========================
    PROJECT CARD
 ========================= */
@@ -1137,7 +1162,88 @@ footer {
 .footer-links span {
   color: #555;
 }
+/* Message Modal for Footer Newsletter */
+.message-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
 
+.message-content {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: slideUp 0.3s ease-out;
+}
+
+.message-content.success,
+.message-content.error {
+  display: flex;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-content i {
+  font-size: 70px;
+}
+
+.message-content.success i {
+  color: #10b981;
+}
+
+.message-content.error i {
+  color: #ef4444;
+}
+
+.message-content h2 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.message-content p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.ok-btn {
+  padding: 12px 40px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ok-btn:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
 /* =========================
    MEDIA QUERIES
  ==========================*/
@@ -1210,7 +1316,7 @@ footer {
     color: white;
   }
   nav.active {
-    height: 40vh;
+    height: auto;
   }
   .header-btns .donate-btn {
     background: white;

@@ -1,8 +1,8 @@
 // controllers/contactController.js
 
-const Contact = require('../models/Contact');
-const Newsletter = require('../models/Newsletter');
-const sendEmail = require('../utils/sendEmail');
+const Contact = require("../models/Contact");
+const Newsletter = require("../models/Newsletter");
+const sendEmail = require("../utils/sendEmail");
 
 /**
  * Submit Contact Form
@@ -18,7 +18,7 @@ exports.submitContact = async (req, res) => {
     // User confirmation email
     await sendEmail({
       email,
-      subject: 'We received your message - Kobciye Foundation',
+      subject: "We received your message - Kobciye Foundation",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
           <!-- Header -->
@@ -56,7 +56,7 @@ exports.submitContact = async (req, res) => {
       subject: `New Contact Form Submission: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto; padding:20px; color:#1f2937; border:1px solid #e5e7eb; border-radius:10px;">
-          <h2 style="color:#667eea;">New Contact Form Submission</h2>
+          <h2 style="background-color:#667eea; color:white; padding:20px; text-align:center;">New Contact Form Submission</h2>
           <p><strong>From:</strong> ${name} (${email})</p>
           <p><strong>Subject:</strong> ${subject}</p>
           <p><strong>Message:</strong><br>${message}</p>
@@ -65,10 +65,12 @@ exports.submitContact = async (req, res) => {
       `,
     });
 
-    res.status(200).json({ status: 'success', message: 'Message sent successfully' });
+    res
+      .status(200)
+      .json({ status: "success", message: "Message sent successfully" });
   } catch (error) {
-    console.error('Contact form error:', error);
-    res.status(500).json({ status: 'error', message: error.message });
+    console.error("Contact form error:", error);
+    res.status(500).json({ status: "error", message: error.message });
   }
 };
 
@@ -85,7 +87,12 @@ exports.subscribeNewsletter = async (req, res) => {
 
     if (subscriber) {
       if (subscriber.isActive) {
-        return res.status(400).json({ status: 'fail', message: 'This email is already subscribed' });
+        return res
+          .status(400)
+          .json({
+            status: "fail",
+            message: "This email is already subscribed",
+          });
       } else {
         subscriber.isActive = true;
         await subscriber.save();
@@ -97,7 +104,7 @@ exports.subscribeNewsletter = async (req, res) => {
     // Welcome email
     await sendEmail({
       email,
-      subject: 'Welcome to Kobciye Foundation Newsletter',
+      subject: "Welcome to Kobciye Foundation Newsletter",
       html: `
         <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
           <!-- Header -->
@@ -134,10 +141,12 @@ exports.subscribeNewsletter = async (req, res) => {
       `,
     });
 
-    res.status(200).json({ status: 'success', message: 'Subscribed successfully' });
+    res
+      .status(200)
+      .json({ status: "success", message: "Subscribed successfully" });
   } catch (error) {
-    console.error('Newsletter subscription error:', error);
-    res.status(500).json({ status: 'error', message: error.message });
+    console.error("Newsletter subscription error:", error);
+    res.status(500).json({ status: "error", message: error.message });
   }
 };
 
@@ -147,9 +156,11 @@ exports.subscribeNewsletter = async (req, res) => {
 exports.getAllContacts = async (req, res) => {
   try {
     const contacts = await Contact.find().sort({ createdAt: -1 });
-    res.status(200).json({ status: 'success', results: contacts.length, data: contacts });
+    res
+      .status(200)
+      .json({ status: "success", results: contacts.length, data: contacts });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: "error", message: error.message });
   }
 };
 
@@ -158,9 +169,17 @@ exports.getAllContacts = async (req, res) => {
  */
 exports.getAllSubscribers = async (req, res) => {
   try {
-    const subscribers = await Newsletter.find({ isActive: true }).sort({ subscribedAt: -1 });
-    res.status(200).json({ status: 'success', results: subscribers.length, data: subscribers });
+    const subscribers = await Newsletter.find({ isActive: true }).sort({
+      subscribedAt: -1,
+    });
+    res
+      .status(200)
+      .json({
+        status: "success",
+        results: subscribers.length,
+        data: subscribers,
+      });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: "error", message: error.message });
   }
 };

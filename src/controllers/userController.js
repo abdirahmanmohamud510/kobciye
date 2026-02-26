@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Member = require("../models/members");
 
 // Get All users (only Admin)
 exports.getAllUsers = async (req, res) => {
@@ -8,24 +9,6 @@ exports.getAllUsers = async (req, res) => {
       status: "success",
       results: users.length,
       data: users,
-    });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-};
-
-// get a single user (only Admin)
-exports.getOneUser = async (req, res) => {
-  try {
-    const user = await User.findById(req.params.id);
-
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    res.status(200).json({
-      status: "success",
-      data: user,
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -78,6 +61,38 @@ exports.deleteUser = async (req, res) => {
     res.status(204).json({
       status: "success",
       data: null,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+//  Get total users
+exports.totalUsers = async (req, res) => {
+  try {
+    const totalUsers = await User.countDocuments();
+
+    res.status(200).json({
+      status: "success",
+      data: {
+        totalUsers,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// Get total members
+exports.getAllMembers = async (req, res) => {
+  try {
+    const totalMembers = await Member.countDocuments();
+
+    res.status(200).json({
+      status: "success",
+      data: {
+        totalMembers,
+      },
     });
   } catch (err) {
     res.status(500).json({ message: err.message });

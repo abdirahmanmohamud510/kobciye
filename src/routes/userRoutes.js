@@ -29,7 +29,7 @@ router.patch("/me", protect, userController.updateMe);
 
 // Admin only
 router.get("/", protect, restrictTo("admin"), userController.getAllUsers);
-router.get("/:id", protect, restrictTo("admin"), userController.getOneUser);
 router.delete("/:id", protect, restrictTo("admin"), userController.deleteUser);
+router.get("/totalUsers", protect, restrictTo("admin"), userController.totalUsers);
 
 module.exports = router;

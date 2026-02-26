@@ -7,6 +7,7 @@ const newsRoutes = require("./routes/newsRoutes");
 const donationRoutes = require("./routes/donationRoutes");
 const viewsRoutes = require("./routes/viewsRoutes");
 const contactRoutes = require('./routes/contactRoutes');
+const membersRoutes = require("./routes/membersRoutes");
 
 const app = express();
 // set the application pug engine
@@ -29,6 +30,7 @@ app.use("/api/news", newsRoutes);
 app.use("/api/donations", donationRoutes);
 app.use("/", viewsRoutes);
 app.use('/api/contact', contactRoutes);
+app.use("/api/members", membersRoutes);
 
 app.use((err, req, res, next) => {
   console.error("Global error:", err);

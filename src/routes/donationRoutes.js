@@ -19,4 +19,10 @@ router.get("/me", donationController.getMyDonations);
 // Get all donations (admin only)
 router.get("/", restrictTo("admin"), donationController.getAllDonations);
 
+// Get total donated amount
+router.get("/totalAmount", donationController.calculateTotalDonations);
+
+// Add monthly donations
+router.post("/monthlyDonation", restrictTo("admin"), donationController.monthlyDonations);
+
 module.exports = router;

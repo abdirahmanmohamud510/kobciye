@@ -10,14 +10,13 @@ exports.getAllProjects = async (req, res) => {
       status: "success",
       results: {
         ongoing: ongoingProjects.length,
-        completed: completedProjects.length
+        completed: completedProjects.length,
       },
       data: {
         ongoingProjects,
-        completedProjects
-      }
+        completedProjects,
+      },
     });
-
   } catch (err) {
     res.status(500).json({
       status: "error",
@@ -132,6 +131,29 @@ exports.deleteProject = async (req, res) => {
     res.status(500).json({
       status: "error",
       message: err.message,
+    });
+  }
+};
+
+// count projects
+exports.countProjects = async (req, res) => {
+  try {
+    const countCompleted = await Project.countDocuments({
+      status: "completed",
+    });
+    const countActive = await Project.countDocuments({ status: "active" });
+
+    res.status(200).json({
+      status: "success",
+      data: {
+        countCompleted,
+        countActive,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error.message,
     });
   }
 };

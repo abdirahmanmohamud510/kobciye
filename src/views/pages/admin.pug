@@ -1,11 +1,11 @@
 doctype html
-html(lang="en")
-  head
-    meta(charset="UTF-8")
-    meta(name="viewport" content="width=device-width, initial-scale=1.0")
-    title Admin || Kobciye Foundation
-    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css")
-    link(rel="stylesheet" href="/css/admin.css")
+head
+  meta(charset="UTF-8")
+  meta(name="viewport" content="width=device-width, initial-scale=1.0")
+  title Admin || Kobciye Foundation
+  link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css")
+  link(rel="stylesheet" href="/css/admin.css")
+  script(src="https://cdn.jsdelivr.net/npm/chart.js")
   body
     //- SIDEBAR
     header
@@ -22,6 +22,10 @@ html(lang="en")
               i.fa-solid.fa-hand-holding-heart
               |  Donations
           li
+            a(href="#monthly-donations")
+              i.fa-solid.fa-calendar
+              |  Monthly Donations
+          li
             a(href="#news")
               i.fa-solid.fa-newspaper
               |  News
@@ -33,9 +37,80 @@ html(lang="en")
             a(href="#projects")
               i.fa-solid.fa-folder-open
               |  Projects
+          
+          li
+            a(href="#members")
+              i.fa-solid.fa-arrows-down-to-people
+              | Members
 
     //- DASHBOARD
-    section.content-section#dashboard
+    section.content-section.active#dashboard
+      .dashboard-container
+        //- Top Stats Cards (5 small cards)
+        .stats-grid
+          .stat-card
+            .stat-icon.donations
+              i.fa-solid.fa-hand-holding-dollar
+            .stat-details
+              h3#totalDonatedAmount KES 0
+              p Total Donated
+          
+          .stat-card
+            .stat-icon.users
+              i.fa-solid.fa-users
+            .stat-details
+              h3#totalUsers 0
+              p Total Users
+          
+          .stat-card
+            .stat-icon.members
+              i.fa-solid.fa-user-group
+            .stat-details
+              h3#totalMembers 0
+              p Total Members
+          
+          .stat-card
+            .stat-icon.active
+              i.fa-solid.fa-rocket
+            .stat-details
+              h3#activeProjects 0
+              p Active Projects
+          
+          .stat-card
+            .stat-icon.completed
+              i.fa-solid.fa-circle-check
+            .stat-details
+              h3#completedProjects 0
+              p Completed Projects
+        
+        //- Bottom Large Cards (2 big cards)
+        .dashboard-grid
+          //- Donations Overview Card
+          .dashboard-card.chart-card
+            .card-header
+              h2
+                i.fa-solid.fa-chart-line
+                |  Donations Overview
+            .card-body
+              canvas#donationsChart
+          
+          //- Latest Donations Card
+          .dashboard-card.donations-card
+            .card-header
+              h2
+                i.fa-solid.fa-clock-rotate-left
+                |  Latest Donations
+      
+            .card-body
+                if dashDonations.length
+                  each donation in dashDonations
+                    .donation-items-container
+                      span.donationCard-item= donation.donor
+                      span.donationCard-item= donation.amount
+                      span.donationCard-item= donation.paymentMethod
+                else
+                  p.text-muted No recent donations
+
 
     //- DONATIONS
     section.content-section#donations
@@ -56,6 +131,37 @@ html(lang="en")
               td= item.paymentMethod
               td= item.status
 
+    //- Monthly Donations
+    section.content-section#monthly-donations
+      .add
+        button.add-btn#addDonor Add Donor
+      .create-section.add-donor
+        .form
+          .form-title
+            h2 Add Donor
+          form#addDonorForm
+            input#title(type="text" name="donor" placeholder="Donor Name" required)
+            input#content(type="text" name="amount" placeholder="Amount" required)
+            select(name="paymentMethod" required)
+              option(value="mpesa") Mpesa
+              option(value="card") Card
+              option(value="cash") Cash
+            select#project(name="project" required)
+              option(value="" disabled selected) Select Project
+              each project in projects
+                option(value=project._id)= project.title
+            button(type="submit") Add Donor
+
+        .success-message#donorSuccessMessage
+          i.fa-solid.fa-circle-check
+          h2 Donor Added Successfully
+          button.ok-btn OK
+
+        //- ERROR MESSAGE
+        .error-message#donorErrorMessage
+          i.fa-solid.fa-circle-xmark
+          h2 Donor Addition Failed
+          button.ok-error-btn OK
     //- NEWS
     section.content-section#news
       .add
@@ -154,5 +260,44 @@ html(lang="en")
           i.fa-solid.fa-circle-xmark
           h2 Project Creation Failed
           button.ok-error-btn OK
+    
+  section.content-section#members
+    .add
+      button.add-btn#addMember Add Member
+    .list.members-list
+      table.members-table
+        tr
+          th Name
+          th Role
+          th action
+        if members && members.length > 0
+          each member in members
+            tr
+              td= member.name
+              td= member.role
+              td 
+                button(data-id=member._id).delete-member-btn#delete-member-btn
+                  i.fa-solid.fa-trash
+                  |  Delete
+    .add-member.create-section
+      .form
+        .form-title
+          h2 Add Member
+        form#addMemberForm(enctype="multipart/form-data")
+          input#name(type="text" name="name" placeholder="Member Name" required)
+          input#role(type="text" name="role" placeholder="Member Role" required)
+          input#memberImage(type="file" name="memberImage" accept="image/*" required)
+          button(type="submit") Add Member
+      //- SUCCESS MESSAGE
+      .success-message#memberSuccessMessage
+        i.fa-solid.fa-circle-check
+        h2 Member Added Successfully
+        button.ok-btn OK
+      //- ERROR MESSAGE
+      .error-message#memberErrorMessage
+        i.fa-solid.fa-circle-xmark
+        h2 Member Addition Failed
+        button.ok-error-btn OK
+
 
     script(src="/js/admin.js")

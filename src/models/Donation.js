@@ -9,8 +9,7 @@ const donationSchema = new mongoose.Schema(
     },
 
     donor: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      type: String,
       required: true,
     },
 
@@ -22,7 +21,7 @@ const donationSchema = new mongoose.Schema(
 
     paymentMethod: {
       type: String,
-      enum: ["mpesa", "card"],
+      enum: ["mpesa", "card", "cash"],
       required: true,
     },
 

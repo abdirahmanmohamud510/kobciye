@@ -2,11 +2,29 @@
    PROJECTS HERO
 ========================= */
 .projects-hero {
-  background: linear-gradient(
-    135deg,
-    #9d174d 0%,
-    /* deep pink/maroon */ #f472b6 100% /* soft pink */
-  );
+  position: relative;
+  background-image: url("/images/home-hero.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.projects-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.projects-hero * {
+  position: relative;
+  z-index: 2;
 }
 
 .projects-section {

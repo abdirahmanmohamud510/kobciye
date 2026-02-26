@@ -2,14 +2,16 @@ const Project = require("../models/Project");
 const News = require("../models/News");
 const Users = require("../models/User");
 const Donations = require("../models/Donation");
+const Members = require("../models/members");
 
 exports.getHomePage = async (req, res) => {
   try {
-    const ongoingProjects = await Project.find({status: "active"}).limit(6);
+    const ongoingProjects = await Project.find({ status: "active" }).limit(6);
     res.render("pages/index", {
       title: "Home page",
       activePage: "home",
       ongoingProjects,
+      members,
     });
   } catch (err) {
     res.status(500).json({
@@ -44,9 +46,11 @@ exports.getSignup = async (req, res) => {
 
 exports.getAbout = async (req, res) => {
   try {
+    const members = await Members.find().sort({ createdAt: -1 });
     res.render("pages/about", {
       title: "Home page",
       activePage: "about",
+      members,
     });
   } catch (err) {
     res.status(500).json({
@@ -58,11 +62,13 @@ exports.getAbout = async (req, res) => {
 exports.getProjects = async (req, res) => {
   console.log("===== getProjects middleware called ====="); // ADD THIS FIRST
   try {
-    const ongoingProjects = await Project.find({ status: "active" })
-    .populate("createdBy");
+    const ongoingProjects = await Project.find({ status: "active" }).populate(
+      "createdBy"
+    );
 
-    const completedProjects = await Project.find({ status: "completed" })
-    .populate("createdBy");
+    const completedProjects = await Project.find({
+      status: "completed",
+    }).populate("createdBy");
     //  console.log("Projects found:", projects);
 
     res.render("pages/projects", {
@@ -125,49 +131,55 @@ exports.getAdmin = async (req, res) => {
     const projects = await Project.find().populate("createdBy");
     const users = await Users.find();
     const donations = await Donations.find();
+    const members = await Members.find().sort({ createdAt: -1 });
+    const dashDonations = await Donations.find()
+      .sort({ createdAt: -1 })
+      .limit(6);
     res.render("pages/admin", {
       title: "Home page",
       news,
       projects,
       users,
-      donations
+      donations,
+      members,
+      dashDonations,
     });
   } catch (err) {
     res.status(500).json({
       message: err.message,
     });
   }
-}
+};
 
 exports.getPayment = async (req, res) => {
-  try{
-    const projects = await Project.find({status:"active"});
+  try {
+    const projects = await Project.find({ status: "active" });
     res.render("pages/payment", {
       title: "Payment Gateway",
-      projects
-    })
-  }catch(err){
+      projects,
+    });
+  } catch (err) {
     console.error(err);
-    
+
     res.status(500).json({
-      message: err.message
+      message: err.message,
     });
   }
-}
+};
 
 exports.getPaymentSuccess = async (req, res) => {
   try {
     const reference = req.query.reference;
-    
+
     res.render("pages/payment-success", {
       title: "Payment Successful",
-      reference: reference
+      reference: reference,
     });
   } catch (err) {
     console.error("Error loading payment success page:", err);
-    
+
     res.status(500).json({
-      message: err.message
+      message: err.message,
     });
   }
-}
+};

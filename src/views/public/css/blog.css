@@ -1,11 +1,30 @@
 /* ===== BLOG HERO ===== */
 .blog-hero {
-    background: linear-gradient(
-        135deg,
-        #f59e0b 0%,   /* amber */
-        #fbbf24 100%  /* golden yellow */
-    );
-}
+    position: relative;
+    background-image: url("/images/home-hero.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .blog-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+  }
+  
+  .blog-hero * {
+    position: relative;
+    z-index: 2;
+  }
 /* ===== BLOG SECTION ===== */
 .blog-section {
     padding: 80px 20px;

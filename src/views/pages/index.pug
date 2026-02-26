@@ -10,22 +10,16 @@ body
       .hero-content.home-hero-content
         .hero-txt
           h1 Welcome To Kobciye Foundation
-          p Where Huanity Exists
+          p Where Humanity Exists
 
-    section.projects-section
+    section.home-projects-section
       .projects-container
         each project in ongoingProjects
-          .project-card
-            .project-img
+          a.home-project-card(href="/projects")
+            .home-project-img
               img(src=project.image ? `/uploads/projects/${project.image}` : "")
-            .card-content
-              p.project.active-status= project.status
-              h2.project-title= project.title
-              p.project-desc= project.description
-              .goal-raised
-                p.goal-amount= project.goalAmount
-                p.raised-amount= project.raisedAmount
-              button.donate-btn Donate Now
+            .home-card-content
+              h2.home-project-title= project.title
         
     //- TESTIMONIALS
     section.testimonials

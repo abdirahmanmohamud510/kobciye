@@ -46,31 +46,12 @@ body
           i.fa-solid.fa-chevron-left
 
         .team-container
-          //- Team Member 1
-          .team-card
-            img(src="/images/hero.png" alt="John Doe")
-            h3 John Doe
-            p Founder & Director
-          //- Team Member 2
-          .team-card
-            img(src="/images/hero.png" alt="Jane Smith")
-            h3 Jane Smith
-            p Project Manager
-          //- Team Member 3
-          .team-card
-            img(src="/images/hero.png" alt="Mark Lee")
-            h3 Mark Lee
-            p Community Outreach
-          //- Team Member 4
-          .team-card
-            img(src="/images/hero.png" alt="Sara Khan")
-            h3 Sara Khan
-            p Volunteer Coordinator
-          .team-card
-            img(src="/images/hero.png" alt="Sara Khan")
-            h3 Sara Khan
-            p Volunteer Coordinator
-
+          if members && members.length > 0
+            each member in members
+              .team-card
+                img(src=`/uploads/members/${member.memberImage}`)
+                h3= member.name
+                p= member.role
         button.scroll-btn.right
           i.fa-solid.fa-chevron-right
 

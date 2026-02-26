@@ -9,12 +9,18 @@ router
   .route("/")
   .get(projectController.getAllProjects)
   .post(
-    protect, 
+    protect,
     restrictTo("admin"),
     upload.single("image"),
     projectController.createProject
   );
 
+router.get(
+  "/countProjects",
+  protect,
+  restrictTo("admin"),
+  projectController.countProjects
+);
 
 router
   .route("/:id")

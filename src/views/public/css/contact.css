@@ -3,19 +3,30 @@
 ========================= */
 .contact-hero {
     position: relative;
-    min-height: 60vh;
+    background-image: url("/images/home-hero.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  
+    height: 80vh;
     display: flex;
     align-items: center;
     justify-content: center;
-
-
-    background: linear-gradient(
-        135deg,
-        #0f766e 0%,  
-        #0ea5a4 50%,  
-        #22c55e 100% 
-    );
-}
+  }
+  
+  .contact-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+  }
+  
+  .contact-hero * {
+    position: relative;
+    z-index: 2;
+  }
 
 
 /* =========================
