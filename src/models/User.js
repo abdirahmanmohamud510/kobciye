@@ -24,8 +24,11 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    passwordResetOTP: { type: String, select: false },
+    passwordResetOTPExpires: { type: Date, select: false },
   },
-  { timestamps: true },
+
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("User", userSchema);

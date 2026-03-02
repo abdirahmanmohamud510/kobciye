@@ -37,3 +37,8 @@ loginForm.addEventListener("submit", async (e) => {
     console.error(err);
   }
 });
+
+document.getElementById("forgotBtn")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  window.location.href = "/otp";
+});

@@ -6,7 +6,6 @@ const authController = require("../controllers/authController");
 const userController = require("../controllers/userController");
 const { protect, restrictTo } = require("../middleware/authMiddlewares");
 
-// Limiters
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 15,
@@ -22,14 +21,20 @@ const signupLimiter = rateLimit({
 // Auth routes
 router.post("/signup", signupLimiter, authController.signup);
 router.post("/login", loginLimiter, authController.login);
+// Password reset
+router.post("/send-otp", userController.sendOTP);
+router.post("/verify-otp", userController.verifyOTP);
 
 // Logged in users
 router.get("/me", protect, userController.getMe);
 router.patch("/me", protect, userController.updateMe);
+router.patch("/me/password", protect, userController.updatePassword);
 
 // Admin only
 router.get("/", protect, restrictTo("admin"), userController.getAllUsers);
 router.delete("/:id", protect, restrictTo("admin"), userController.deleteUser);
 router.get("/totalUsers", protect, restrictTo("admin"), userController.totalUsers);
+
+
 
 module.exports = router;

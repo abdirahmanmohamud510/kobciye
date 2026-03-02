@@ -10,66 +10,100 @@ body
         .hero-txt
           h1 Our Projects
           h3 See how we are transforming lives through impactful initiatives
-
+    
     //- PROJECTS SECTION
-  section.projects-section
-    h1 Ongoing Projects
-    .projects-container
-      if ongoingProjects.length > 0
-        each project in ongoingProjects
-          .project-card
-            .project-img
-              img(src=project.image ? `/uploads/projects/${project.image}` : "")
-            .card-content
-              p.project.active-status= project.status
-              h2.project-title= project.title
-              p.project-desc= project.description
-              .goal-raised
-                p.goal-amount= project.goalAmount
-                p.raised-amount= project.raisedAmount
-              a.donate-btn(href="/payment") Donate Now
-      else
-        p No active projects available.
+    section.projects-section
+      .section-header
+        span.section-eyebrow Our Work
+    
+      .section-divider
+        .divider-line
+        .divider-label Ongoing Missions
+        .divider-line
+      .projects-container
+        if ongoingProjects.length > 0
+          each project in ongoingProjects
+            .project-card
+              .project-img
+                img(src=project.image ? `/uploads/projects/${project.image}` : "")
+                .card-badge.active Active
+              .card-content
+                h2.project-title= project.title
+                p.project-desc= project.description
+                .progress-wrapper
+                  .progress-bar-container
+                    .progress-bar(style=`width: ${project.progressPercentage}%`)
+                  .goal-raised
+                    p.goal-amount 🎯 KSh #{project.goalAmount.toLocaleString()}
+                    p.raised-amount 💰 KSh #{project.raisedAmount.toLocaleString()}
+                  p.progress-percentage= `${project.progressPercentage}% Funded`
+                //- Pass project ID so JS can target the right card
+                a.donate-btn(href="/payment" data-project-id=`${project._id}`) Donate Now →
+        else
+          p.empty-state No active projects available.
 
-    h1 Completed Projects
-    .projects-container
-      if completedProjects.length > 0
-        each project in completedProjects
-          .project-card.completed
-            .project-img
-              img(src=project.image ? `/uploads/projects/${project.image}` : "")
-            .card-content
-              p.project.completed-status= project.status
-              h2.project-title= project.title
-              p.project-desc= project.description
-              .goal-raised
-                p.goal-amount= project.goalAmount
-                p.raised-amount= project.raisedAmount
-              button.donate-btn(disabled) Completed
-      else
-        p No completed projects available.
+      .section-divider
+        .divider-line
+        .divider-label Completed Missions
+        .divider-line
+
+      .projects-container
+        if completedProjects.length > 0
+          each project in completedProjects
+            .project-card.completed
+              .project-img
+                img(src=project.image ? `/uploads/projects/${project.image}` : "")
+                .card-badge.done ✓ Funded
+              .card-content
+                h2.project-title= project.title
+                p.project-desc= project.description
+                .progress-wrapper
+                  .progress-bar-container
+                    .progress-bar(style=`width: ${project.progressPercentage}%`)
+                  .goal-raised
+                    p.goal-amount 🎯 KSh #{project.goalAmount.toLocaleString()}
+                    p.raised-amount 💰 KSh #{project.raisedAmount.toLocaleString()}
+                  p.progress-percentage= `${project.progressPercentage}% Funded`
+                button.donate-btn.completed-btn(disabled) ✓ Goal Reached
+        else
+          p.empty-state No completed projects available.
+
+    
 
 
     //- TESTIMONIALS
     section.testimonials
-      h1.section-title What People Say
+      .section-divider
+        .divider-line
+        .divider-label What People Said About Us
+        .divider-line
       .testimonial-cards
         .testimonial-card
+          .quote-icon "
           p "Kobciye helped my community get clean water. Truly life-changing!"
-          h3 - Amina, Nairobi
+          h3 — Amina, Nairobi
         .testimonial-card
+          .quote-icon "
           p "Volunteering here taught me the value of giving back."
-          h3 - John, Volunteer
+          h3 — John, Volunteer
 
     //- IMPACTS
+    .section-divider
+      .divider-label Our Impact
     section.impact-stats
       .stat
+        .stat-icon
+          i.fa-solid.fa-people-group
         h2 200+
         p Communities Served
       .stat
+        .stat-icon
+          i.fa-solid.fa-circle-check
         h2 50+
         p Projects Completed
       .stat
+        .stat-icon
+          i.fa-solid.fa-hands-holding-child
         h2 500+
         p Volunteers Engaged
 
@@ -79,6 +113,7 @@ body
       p Join us in making a real difference in people's lives. Your support matters.
       a.get-involved-btn(href="/payment") Get Involved
 
-  include ../partials/_footer
+    include ../partials/_footer
 
   script(src="/js/main.js")
+  script(src="/js/project.js")

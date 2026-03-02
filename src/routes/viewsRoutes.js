@@ -8,12 +8,14 @@ router.route("/signup").get(viewsController.getSignup);
 router.route("/about").get(viewsController.getAbout);
 router.route("/projects").get(viewsController.getProjects);
 router.route("/blog").get(viewsController.getBlog);
-router.route("/blog-modal").get(viewsController.getBlogModal);
+router.get("/blog/:id", viewsController.getBlogModal);
 router.route("/contact").get(viewsController.getContacts);
 router.route("/admin").get(viewsController.getAdmin);
 router.route("/payment").get(viewsController.getPayment);
 router.get('/payment/success', viewsController.getPaymentSuccess);
-
+router.get("/reset-password", viewsController.getResetPassword);
+router.get("/otp", viewsController.getOTP);
+router.get("/reset-email", viewsController.getResetEmail);
 
 
 module.exports = router

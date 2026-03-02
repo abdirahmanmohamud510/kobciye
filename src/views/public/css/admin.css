@@ -1,6 +1,6 @@
-/*============== 
-  PUBLIC STYLES
-================*/
+/* ============================================================
+   1. RESET & BASE
+============================================================ */
 * {
   margin: 0;
   padding: 0;
@@ -11,21 +11,54 @@ body {
   font-family: "Segoe UI", sans-serif;
 }
 
-/* ==============
- HEADER
-================ */
+/* ============================================================
+   2. HEADER
+============================================================ */
 header {
   width: 100%;
   background: #0389f6;
   height: 80px;
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
 }
+
+/* ============================================================
+   3. NAVIGATION BUTTON (hamburger)
+============================================================ */
+.navigation-btn {
+  position: absolute;
+  left: 10px;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: none; /* Hidden on large screens */
+}
+
+.navigation-btn i {
+  font-size: 2rem;
+  color: white;
+}
+
+/* ============================================================
+   4. SIDEBAR
+============================================================ */
 .side-bar {
-  width: 300px;
+  width: 280px;
   height: 100vh;
   background: #d4d4d4;
   position: fixed;
   left: 0;
-  top: 0;
+  top: 80px;
+  overflow-y: auto;
+  z-index: 99;
+  transition: transform 0.3s ease;
 }
 
 .nav-links {
@@ -37,17 +70,25 @@ header {
 }
 
 .nav-links li {
-  padding: 1rem;
+  padding: 0 1rem;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #555;
   display: flex;
   align-items: center;
   gap: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: #c8c8c8;
+  color: #222;
 }
 
 .nav-links a.active {
@@ -57,34 +98,126 @@ header {
   border-radius: 6px;
 }
 
-/* ================
-  SECTIONS
-================== */
+/* ============================================================
+   5. SIDEBAR - DIVIDER & AUTH BUTTONS
+============================================================ */
+.nav-divider {
+  height: 1px;
+  background: #a8a8a8;
+  margin: 1.5rem 1rem;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.auth-item {
+  padding: 0.5rem 0 !important;
+  list-style: none;
+}
+
+.auth-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.auth-btn i {
+  font-size: 1.2rem;
+}
+
+.auth-btn span {
+  flex: 1;
+}
+
+/* Login button */
+.login-btn {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.login-btn:hover {
+  background: #dbeafe;
+  color: #1e40af;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.login-btn:active {
+  transform: translateX(3px);
+}
+
+/* Logout button */
+.logout-btn {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.logout-btn:hover {
+  background: #fee2e2;
+  color: #991b1b;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.logout-btn:active {
+  transform: translateX(3px);
+}
+
+.auth-btn:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.auth-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+@keyframes buttonPress {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.auth-btn:active {
+  animation: buttonPress 0.2s ease;
+}
+
+/* ============================================================
+   6. CONTENT SECTIONS
+============================================================ */
 .content-section {
   display: none;
-  margin-left: 300px;
+  margin-left: 280px;
+  margin-top: 80px; /* offset for fixed header */
   padding: 2rem;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
   background: #f9fafb;
 }
 
 .content-section.active {
   display: block;
 }
-/* ========================
-   DASHBOARD STYLES
-======================== */
 
+/* ============================================================
+   7. DASHBOARD
+============================================================ */
 .dashboard-container {
   padding: 30px;
   background: #f5f7fa;
   min-height: 100vh;
 }
 
-/* ========================
-   TOP STATS GRID (5 cards)
-======================== */
-
+/* Stats Grid (5 cards) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -142,12 +275,8 @@ header {
   background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
 }
 
-.stat-details {
-  flex: 1;
-}
-
 .stat-details h3 {
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   color: #1f2937;
   margin: 0 0 5px 0;
@@ -160,10 +289,7 @@ header {
   font-weight: 500;
 }
 
-/* ========================
-   BOTTOM DASHBOARD GRID (2 large cards)
-======================== */
-
+/* Dashboard Grid (2 large cards) */
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -206,10 +332,13 @@ header {
   overflow: hidden;
 }
 
-/* ========================
-   CHART CARD
-======================== */
+.donationCard-item {
+  padding: 1.4rem 1rem;
+  color: black;
+  width: 33%;
+}
 
+/* Chart Card */
 .chart-card .card-body {
   min-height: 400px;
   display: flex;
@@ -222,10 +351,7 @@ header {
   max-height: 350px !important;
 }
 
-/* ========================
-   LATEST DONATIONS CARD
-======================== */
-
+/* Latest Donations Card */
 .donations-card .card-body {
   padding: 0;
   max-height: 400px;
@@ -263,82 +389,18 @@ header {
   border-bottom: 1px solid #555;
   background: #ffffff;
 }
-.donationCard-item {
-  padding: 1.4rem 1rem;
-  color: black;
+
+/* Empty state message */
+.text-muted {
+  color: #9ca3af;
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.95rem;
 }
 
-/* ========================
-   RESPONSIVE DESIGN
-======================== */
-
-/* Tablets */
-@media (max-width: 1200px) {
-  .stats-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .dashboard-container {
-    padding: 15px;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-
-  .stat-card {
-    height: auto;
-    padding: 20px 15px;
-  }
-
-  .stat-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 20px;
-  }
-
-  .stat-details h3 {
-    font-size: 20px;
-  }
-
-  .dashboard-grid {
-    gap: 20px;
-  }
-
-  .card-header {
-    padding: 20px;
-    flex-direction: column;
-    gap: 15px;
-    align-items: flex-start;
-  }
-
-  .time-filter {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .time-filter button {
-    flex: 1;
-  }
-}
-
-@media (max-width: 480px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* ======================
-   DONATIONS
-====================== */
-
+/* ============================================================
+   8. TABLES
+============================================================ */
 .lists {
   padding: 2rem;
   background: #f5f7fa;
@@ -354,7 +416,6 @@ table {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* Header row */
 tr:first-child {
   background: #1f2937;
   color: #ffffff;
@@ -368,7 +429,6 @@ th {
   font-size: 1rem;
 }
 
-/* Table rows */
 tr:not(:first-child) {
   border-bottom: 1px solid #e5e7eb;
 }
@@ -377,19 +437,16 @@ tr:not(:first-child):hover {
   background: #f1f5f9;
 }
 
-/* Amount column highlight */
 td:nth-child(2) {
   font-weight: 700;
   color: #16a34a;
 }
 
-/* Date column */
 td:nth-child(3) {
   color: #6b7280;
   font-size: 0.85rem;
 }
 
-/* Alternate row colors (skip header) */
 tr:nth-child(even):not(:first-child) {
   background: #f9fafb;
 }
@@ -398,165 +455,53 @@ tr:nth-child(odd):not(:first-child) {
   background: #ffffff;
 }
 
+/* Donations table status column */
+.donations-table td:nth-child(4) {
+  font-weight: 600;
+}
+
+/* News table image */
 .news-img img {
   width: 70px;
   border-radius: 10px;
 }
 
-/* Delete button */
-.delete-btn {
-  background: #dc2626;
-  color: #ffffff;
-  border: none;
-  padding: 0.5rem 0.9rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.3s ease, transform 0.2s ease;
+/* Users table – role column */
+.users-table td:nth-child(3) {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #374151;
 }
 
-.delete-btn:hover {
-  background: #b91c1c;
-  transform: scale(1.05);
-}
-
-.delete-btn i {
+/* Members table */
+.members-table td:nth-child(2) {
+  color: #374151;
   font-size: 0.9rem;
 }
 
-/* ======================
-   CREATE BUTTON
-====================== */
-.add {
-  width: 100%;
-  height: 80px;
+/* Projects table – status column */
+.projects-table td:nth-child(4) {
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.projects-table td:nth-child(4)[data-status="active"] {
+  color: #16a34a;
+}
+
+.projects-table td:nth-child(4)[data-status="completed"] {
+  color: #2563eb;
+}
+
+/* ============================================================
+   9. ACTION BUTTONS
+============================================================ */
+.action-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.add-btn {
-  width: 500px;
-  height: 50px;
-  background: #16a34a;
-  color: white;
-  font-weight: bold;
-  font-size: 1.2rem;
-  border: none;
-  border-radius: 10px;
+  gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
-/* ======================
-   CREATE FORM
-====================== */
-.create-section {
-  position: fixed;
-  inset: 0;
-  backdrop-filter: blur(10px);
-  background: rgba(0, 0, 0, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.create-section.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.form {
-  width: 600px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  background: white;
-}
-.form-title {
-  text-align: center;
-  background: #1f2937;
-  color: white;
-  padding: 1rem;
-  border-radius: 10px 10px 0 0;
-}
-.form form {
-  width: 100%;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.form form input,
-select {
-  width: 100%;
-  padding: 1rem;
-  border-radius: 10px;
-  border: 1px solid #555;
-  outline: none;
-}
-.form form input:focus {
-  border-color: green;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-}
-.form button {
-  width: 100%;
-  padding: 1rem;
-  border: none;
-  color: white;
-  font-size: 1.2rem;
-  background: #0389f6;
-  border-radius: 10px;
-}
-
-/* SUCCESS MESSAGE */
-.success-message,
-.error-message {
-  display: none;
-  flex-direction: column;
-  gap: 2rem;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem;
-  text-align: center;
-  background: white;
-  border-radius: 10px;
-  width: 500px;
-  height: 300px;
-}
-
-.success-message i {
-  font-size: 4rem;
-  color: #1f2937;
-  margin-bottom: 1rem;
-}
-
-.success-message h2 {
-  color: #1f2937;
-  margin-bottom: 2rem;
-}
-
-.ok-btn {
-  padding: 0.8rem 2rem;
-  font-size: 1.1rem;
-  border: none;
-  background: #1f2937;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-/* ERROR MESSAGE */
-/* Action Buttons */
 .action-btns {
   display: flex;
   gap: 10px;
@@ -602,7 +547,275 @@ select {
   box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
 }
 
-/* Edit News Section */
+/* ============================================================
+   10. ADD BUTTON
+============================================================ */
+.add {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn {
+  width: 500px;
+  height: 50px;
+  background: #16a34a;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   11. MODAL / CREATE SECTION OVERLAY
+============================================================ */
+.create-section {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 200;
+}
+
+.create-section.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   12. FORMS
+============================================================ */
+.form {
+  width: 600px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  background: white;
+}
+
+.form-title {
+  text-align: center;
+  background: #1f2937;
+  color: white;
+  padding: 1rem;
+  border-radius: 10px 10px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.form form {
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form form input,
+.form form select,
+.form form textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #555;
+  outline: none;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.form form input:focus,
+.form form select:focus {
+  border-color: green;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  transition: all 0.3s ease;
+  height: 180px;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form button[type="submit"] {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  background: #0389f6;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form button[type="submit"]:hover {
+  background: #0271d1;
+}
+
+/* Form actions row (Update + Cancel) */
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.cancel-edit-btn {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.cancel-edit-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Current image preview */
+.current-image {
+  margin: 10px 0;
+  padding: 15px;
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+
+.current-image p {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  color: #374151;
+}
+
+.current-image img {
+  display: block;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   13. SUCCESS & ERROR MESSAGES
+============================================================ */
+.success-message,
+.error-message {
+  display: none;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 95vw;
+  height: 300px;
+}
+
+/* Success */
+.success-message i {
+  font-size: 4rem;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.success-message h2 {
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.ok-btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  background: #1f2937;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ok-btn:hover {
+  background: #374151;
+}
+
+/* Error */
+.error-message i {
+  font-size: 4rem;
+  color: #dc2626;
+  margin-bottom: 1rem;
+}
+
+.error-message h2 {
+  color: #dc2626;
+  margin-bottom: 0.5rem;
+}
+
+.error-message p {
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.ok-error-btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  background: #dc2626;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ok-error-btn:hover {
+  background: #b91c1c;
+}
+
+/* ============================================================
+   14. EDIT NEWS MODAL (legacy – kept for backward compat)
+============================================================ */
 .edit-news {
   position: fixed;
   top: 0;
@@ -628,136 +841,229 @@ select {
   overflow-y: auto;
 }
 
-.current-image {
-  margin: 15px 0;
-  padding: 15px;
-  background: #f3f4f6;
-  border-radius: 10px;
-}
-
-.current-image p {
-  margin: 0 0 10px 0;
-  font-weight: 600;
-  color: #374151;
-}
-
-.current-image img {
-  display: block;
-  margin-top: 10px;
-}
-
-textarea {
-  width: 100%;
-  padding: 12px 15px;
-  border: 2px solid #e5e7eb;
-  border-radius: 10px;
-  font-size: 15px;
-  font-family: inherit;
-  resize: vertical;
-  transition: all 0.3s ease;
-}
-
-textarea:focus {
-  outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-.form-actions {
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.form-actions button {
-  flex: 1;
-}
-
-.cancel-edit-btn {
-  background: #f3f4f6;
-  color: #374151;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.cancel-edit-btn:hover {
-  background: #e5e7eb;
-}
-.error-message i {
-  font-size: 4rem;
-  color: #dc2626;
-  margin-bottom: 1rem;
-}
-
-.error-message h2 {
-  color: #dc2626;
-  margin-bottom: 0.5rem;
-}
-
-.error-message p {
-  color: #555;
-  margin-bottom: 2rem;
-}
-
-.ok-error-btn {
-  padding: 0.8rem 2rem;
-  font-size: 1.1rem;
-  border: none;
-  background: #dc2626;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.ok-error-btn:hover {
-  background: #b91c1c;
-}
+/* ============================================================
+   15. MISC
+============================================================ */
 .db-card {
   width: 500px;
   height: 500px;
 }
 
-/* =====================
-MEDIA QUERIES
-====================== */
-
+/* ============================================================
+   16. RESPONSIVE — LARGE TABLETS (≤ 1400px)
+============================================================ */
 @media (max-width: 1400px) {
+  /* Show hamburger */
+  .navigation-btn {
+    display: block;
+  }
+
+  /* Collapse sidebar off-screen by default */
   .side-bar {
-    position: fixed;
     top: 80px;
     left: 0;
+    width: 280px;
+    height: calc(100vh - 80px);
+    transform: translateX(-100%);
     background: white;
-    width: 400px;
-    height: 0;
-    overflow: hidden;
-    z-index: 101;
-    display: flex;
-    flex-direction: column;
-    transition: opacity 0.4s ease, height 0.4s ease;
     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 0 10px 10px 0;
+    transition: transform 0.35s ease;
   }
-  .navigation-btn {
-    position: absolute;
-    left: 10px;
-    width: fit-content;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-  }
-  .navigation-btn i {
-    font-size: 3rem;
-    color: white;
-  }
+
+  /* Slide in when active */
   .side-bar.active {
-    height: 40vh;
+    transform: translateX(0);
   }
+
+  /* Content fills full width */
+  .content-section {
+    margin-left: 0;
+  }
+
   table {
     width: 100%;
   }
-  .content-section {
-    margin: 0;
+}
+
+/* ============================================================
+   17. RESPONSIVE — TABLETS (≤ 1200px)
+============================================================ */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-btn {
+    width: 80%;
+    max-width: 400px;
+  }
+}
+
+/* ============================================================
+   18. RESPONSIVE — SMALL TABLETS / LARGE PHONES (≤ 900px)
+============================================================ */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .form {
+    width: 95vw;
+  }
+
+  td, th {
+    padding: 0.75rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .donationCard-item {
+    font-size: 0.85rem;
+    padding: 1rem 0.5rem;
+  }
+}
+
+/* ============================================================
+   19. RESPONSIVE — MOBILE (≤ 768px)
+============================================================ */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    height: auto;
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .stat-details h3 {
+    font-size: 16px;
+  }
+
+  .stat-details p {
+    font-size: 12px;
+  }
+
+  .dashboard-grid {
+    gap: 16px;
+  }
+
+  .card-header {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  /* Scrollable table wrapper on mobile */
+  .lists {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 500px;
+  }
+
+  .donations-list {
+    overflow-x: auto;
+  }
+
+  .donation-items-container {
+    min-width: 450px;
+  }
+
+  .add-btn {
+    width: 90%;
+    font-size: 1rem;
+    height: 44px;
+  }
+
+  .add {
+    height: 64px;
+  }
+
+  .form form {
+    padding: 1.2rem;
+    gap: 1rem;
+  }
+
+  .action-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .edit-btn,
+  .delete-btn,
+  .delete-member-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* ============================================================
+   20. RESPONSIVE — EXTRA SMALL PHONES (≤ 480px)
+============================================================ */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    flex-direction: row;
+  }
+
+  .form {
+    width: 100vw;
+    border-radius: 0;
+    max-height: 100vh;
+  }
+
+  .success-message,
+  .error-message {
+    width: 95vw;
+    height: auto;
+    min-height: 260px;
+    padding: 2rem 1.5rem;
+  }
+
+  table {
+    min-width: 400px;
+    font-size: 0.82rem;
+  }
+
+  td, th {
+    padding: 0.6rem 0.5rem;
+  }
+
+  .card-header h2 {
+    font-size: 15px;
+  }
+
+  .donationCard-item {
+    font-size: 0.78rem;
+    padding: 0.8rem 0.3rem;
   }
 }

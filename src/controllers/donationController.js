@@ -1,14 +1,17 @@
 const axios = require("axios");
 const Donation = require("../models/Donation");
 const Project = require("../models/Project");
+const User = require("../models/User");
 require("dotenv").config();
 
-// Initialize Paystack payment
+/* ============================================================
+   INITIALIZE PAYMENT
+============================================================ */
+
 exports.initializePayment = async (req, res) => {
   try {
     const { project, amount, paymentMethod } = req.body;
 
-    // Validate input
     if (!project || !amount) {
       return res.status(400).json({
         status: "fail",
@@ -16,7 +19,13 @@ exports.initializePayment = async (req, res) => {
       });
     }
 
-    // Check if project exists and is active
+    if (amount < 10) {
+      return res.status(400).json({
+        status: "fail",
+        message: "Minimum donation amount is KES 10",
+      });
+    }
+
     const projectDoc = await Project.findById(project);
     if (!projectDoc || projectDoc.status !== "active") {
       return res.status(404).json({
@@ -25,18 +34,17 @@ exports.initializePayment = async (req, res) => {
       });
     }
 
-    // Convert amount to kobo
     const amountInKobo = amount * 100;
 
-    // Initialize Paystack transaction
     const paystackResponse = await axios.post(
       "https://api.paystack.co/transaction/initialize",
       {
-        email: req.user.email, // User's email from JWT
+        email: req.user.email,
         amount: amountInKobo,
         currency: "KES",
         metadata: {
-          donor: req.user.name,
+          donorId: req.user.id,
+          donorName: req.user.name,
           project: project,
           projectTitle: projectDoc.title,
         },
@@ -51,20 +59,21 @@ exports.initializePayment = async (req, res) => {
     );
 
     if (paystackResponse.data.status) {
-      // Save pending donation to database
       await Donation.create({
-        donor: req.user.name,
+        donor: req.user.id,
         project: project,
         amount: amount,
-        paymentMethod: paymentMethod,
+        paymentMethod: paymentMethod || "card",
         reference: paystackResponse.data.data.reference,
         status: "pending",
       });
 
       res.status(200).json({
         status: "success",
-        authorizationUrl: paystackResponse.data.data.authorization_url,
-        reference: paystackResponse.data.data.reference,
+        data: {
+          authorizationUrl: paystackResponse.data.data.authorization_url,
+          reference: paystackResponse.data.data.reference,
+        },
       });
     } else {
       res.status(400).json({
@@ -73,7 +82,7 @@ exports.initializePayment = async (req, res) => {
       });
     }
   } catch (error) {
-    console.error("Paystack initialization error:", error);
+    console.error("Paystack initialization error:", error.response?.data || error.message);
     res.status(500).json({
       status: "error",
       message: error.message,
@@ -81,12 +90,14 @@ exports.initializePayment = async (req, res) => {
   }
 };
 
-// Verify payment and complete donation
+/* ============================================================
+   VERIFY PAYMENT
+============================================================ */
+
 exports.verifyPayment = async (req, res) => {
   try {
     const { reference } = req.params;
 
-    // Verify transaction with Paystack
     const paystackResponse = await axios.get(
       `https://api.paystack.co/transaction/verify/${reference}`,
       {
@@ -97,8 +108,7 @@ exports.verifyPayment = async (req, res) => {
     );
 
     if (paystackResponse.data.data.status === "success") {
-      // Find the pending donation
-      const donation = await Donation.findOne({ reference: reference });
+      const donation = await Donation.findOne({ reference });
 
       if (!donation) {
         return res.status(404).json({
@@ -107,20 +117,25 @@ exports.verifyPayment = async (req, res) => {
         });
       }
 
-      // Update donation status
+      if (donation.status === "success") {
+        return res.status(200).json({
+          status: "success",
+          message: "Payment already verified",
+          data: donation,
+        });
+      }
+
       donation.status = "success";
       await donation.save();
 
-      // Update project raised amount
       const projectDoc = await Project.findById(donation.project);
-      projectDoc.raisedAmount += donation.amount;
-
-      // Auto-complete if project goal is reached
-      if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
-        projectDoc.status = "completed";
+      if (projectDoc) {
+        projectDoc.raisedAmount += donation.amount;
+        if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
+          projectDoc.status = "completed";
+        }
+        await projectDoc.save();
       }
-
-      await projectDoc.save();
 
       res.status(200).json({
         status: "success",
@@ -134,7 +149,7 @@ exports.verifyPayment = async (req, res) => {
       });
     }
   } catch (error) {
-    console.error("Payment verification error:", error);
+    console.error("Payment verification error:", error.response?.data || error.message);
     res.status(500).json({
       status: "error",
       message: error.message,
@@ -142,13 +157,61 @@ exports.verifyPayment = async (req, res) => {
   }
 };
 
-// Get My donations (Current logged in user)
+/* ============================================================
+   PAYSTACK WEBHOOK
+============================================================ */
+
+exports.handleWebhook = async (req, res) => {
+  try {
+    const crypto = require("crypto");
+    const hash = crypto
+      .createHmac("sha512", process.env.PAYSTACK_SECRET_KEY)
+      .update(JSON.stringify(req.body))
+      .digest("hex");
+
+    if (hash !== req.headers["x-paystack-signature"]) {
+      return res.status(401).send("Invalid signature");
+    }
+
+    const event = req.body;
+
+    if (event.event === "charge.success") {
+      const reference = event.data.reference;
+      const donation = await Donation.findOne({ reference });
+
+      if (donation && donation.status !== "success") {
+        donation.status = "success";
+        await donation.save();
+
+        const projectDoc = await Project.findById(donation.project);
+        if (projectDoc) {
+          projectDoc.raisedAmount += donation.amount;
+          if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
+            projectDoc.status = "completed";
+          }
+          await projectDoc.save();
+        }
+
+        console.log("✅ Webhook: Donation marked successful:", reference);
+      }
+    }
+
+    res.status(200).send("Webhook received");
+  } catch (error) {
+    console.error("Webhook error:", error);
+    res.status(500).send("Webhook error");
+  }
+};
+
+/* ============================================================
+   GET MY DONATIONS
+============================================================ */
+
 exports.getMyDonations = async (req, res) => {
   try {
-    const donations = await Donation.find({ donor: req.user.id }).populate(
-      "project",
-      "title goalAmount"
-    );
+    const donations = await Donation.find({ donor: req.user.id })
+      .populate("project", "title goalAmount image")
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       status: "success",
@@ -156,6 +219,7 @@ exports.getMyDonations = async (req, res) => {
       data: donations,
     });
   } catch (err) {
+    console.error("Get my donations error:", err);
     res.status(500).json({
       status: "error",
       message: err.message,
@@ -163,12 +227,16 @@ exports.getMyDonations = async (req, res) => {
   }
 };
 
-// Get All donations (ADMIN ONLY)
+/* ============================================================
+   GET ALL DONATIONS (ADMIN)
+============================================================ */
+
 exports.getAllDonations = async (req, res) => {
   try {
     const donations = await Donation.find()
       .populate("donor", "name email")
-      .populate("project", "title");
+      .populate("project", "title")
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       status: "success",
@@ -176,6 +244,7 @@ exports.getAllDonations = async (req, res) => {
       data: donations,
     });
   } catch (err) {
+    console.error("Get all donations error:", err);
     res.status(500).json({
       status: "error",
       message: err.message,
@@ -183,10 +252,14 @@ exports.getAllDonations = async (req, res) => {
   }
 };
 
-//  Calculate total donations
+/* ============================================================
+   CALCULATE TOTAL DONATIONS
+============================================================ */
+
 exports.calculateTotalDonations = async (req, res) => {
   try {
     const result = await Donation.aggregate([
+      { $match: { status: "success" } },
       {
         $group: {
           _id: null,
@@ -198,14 +271,8 @@ exports.calculateTotalDonations = async (req, res) => {
 
     const data =
       result.length > 0
-        ? {
-            totalAmount: result[0].totalAmount,
-            totalCount: result[0].totalCount,
-          }
-        : {
-            totalAmount: 0,
-            totalCount: 0,
-          };
+        ? { totalAmount: result[0].totalAmount, totalCount: result[0].totalCount }
+        : { totalAmount: 0, totalCount: 0 };
 
     res.status(200).json({
       status: "success",
@@ -215,7 +282,6 @@ exports.calculateTotalDonations = async (req, res) => {
         currency: "KES",
       },
     });
-    console.log(data);
   } catch (error) {
     console.error("Calculate donations error:", error);
     res.status(500).json({
@@ -225,10 +291,29 @@ exports.calculateTotalDonations = async (req, res) => {
   }
 };
 
-// MONTHLY DONATIONS
+/* ============================================================
+   MONTHLY DONATIONS 
+============================================================ */
+
 exports.monthlyDonations = async (req, res) => {
   try {
     const { donor, amount, paymentMethod, project } = req.body;
+
+    if (!donor || !amount || !paymentMethod || !project) {
+      return res.status(400).json({
+        status: "fail",
+        message: "Please provide donor name, amount, payment method and project",
+      });
+    }  
+
+    // Check project exists
+    const projectDoc = await Project.findById(project);
+    if (!projectDoc) {
+      return res.status(404).json({
+        status: "fail",
+        message: "Project not found",
+      });
+    }
 
     const donation = await Donation.create({
       donor,
@@ -238,15 +323,123 @@ exports.monthlyDonations = async (req, res) => {
       status: "success",
     });
 
+    // Update project raised amount
+    projectDoc.raisedAmount += Number(amount);
+    if (projectDoc.raisedAmount >= projectDoc.goalAmount) {
+      projectDoc.status = "completed";
+    }
+    await projectDoc.save();
+
+    await donation.populate("donor", "name email");
+    await donation.populate("project", "title");
+
     res.status(201).json({
       status: "success",
       data: donation,
     });
   } catch (error) {
-    console.error("DONATION ERROR:", error);
+    console.error("Monthly donation error:", error);
     res.status(500).json({
       status: "error",
       message: error.message,
+    });
+  }
+};
+
+/* ============================================================
+   MONTHLY STATS (ADMIN)
+============================================================ */
+
+exports.getMonthlyStats = async (req, res) => {
+  try {
+    const stats = await Donation.aggregate([
+      { $match: { status: "success" } },
+      {
+        $group: {
+          _id: { $month: "$createdAt" },
+          totalAmount: { $sum: "$amount" },
+        },
+      },
+      { $sort: { _id: 1 } },
+    ]);
+
+    const months = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+
+    const formatted = stats.map((item) => ({
+      month: months[item._id - 1],
+      totalAmount: item.totalAmount,
+    }));
+
+    res.status(200).json(formatted);
+  } catch (error) {
+    console.error("Monthly stats error:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+exports.donateToProject = async (req, res) => {
+  try {
+    const { amount } = req.body;
+
+    if (!amount || isNaN(amount) || Number(amount) < 1) {
+      return res.status(400).json({
+        status: "fail",
+        message: "Please provide a valid amount",
+      });
+    }
+
+    const project = await Project.findById(req.params.id);
+
+    if (!project) {
+      return res.status(404).json({
+        status: "fail",
+        message: "Project not found",
+      });
+    }
+
+    if (project.status === "completed") {
+      return res.status(400).json({
+        status: "fail",
+        message: "This project has already reached its goal",
+      });
+    }
+
+    project.raisedAmount += Number(amount);
+
+    const completedByThisDonation = project.raisedAmount >= project.goalAmount;
+    if (completedByThisDonation) {
+      project.status = "completed";
+      project.raisedAmount = project.goalAmount; // cap at goal
+    }
+
+    await project.save();
+
+    res.status(200).json({
+      status: "success",
+      message: completedByThisDonation
+        ? "Goal reached! Project completed 🎉"
+        : "Donation successful",
+      data: {
+        project: {
+          _id: project._id,
+          raisedAmount: project.raisedAmount,
+          goalAmount: project.goalAmount,
+          remainingAmount: project.remainingAmount,
+          progressPercentage: Math.min(
+            Math.round((project.raisedAmount / project.goalAmount) * 100),
+            100
+          ),
+          status: project.status,
+        },
+      },
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: "error",
+      message: err.message,
     });
   }
 };

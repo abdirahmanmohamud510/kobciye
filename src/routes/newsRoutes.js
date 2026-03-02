@@ -9,7 +9,7 @@ router
   .route("/")
   .get(newsController.getAllNews)
   .post(
-    protect, 
+    protect,
     restrictTo("admin"),
     upload.single("image"),
     newsController.createNews
@@ -18,7 +18,12 @@ router
 router
   .route("/:id")
   .get(newsController.getSingleNews)
-  .patch(protect, restrictTo("admin"), newsController.updateNews)
+  .patch(
+    protect,
+    restrictTo("admin"),
+    upload.single("image"),
+    newsController.updateNews
+  )
   .delete(protect, restrictTo("admin"), newsController.deleteNews);
 
 module.exports = router;

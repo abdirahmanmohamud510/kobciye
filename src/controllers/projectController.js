@@ -6,15 +6,38 @@ exports.getAllProjects = async (req, res) => {
     const ongoingProjects = await Project.find({ status: "active" });
     const completedProjects = await Project.find({ status: "completed" });
 
+    // Format projects with progressPercentage
+    const formatProjects = (projects) =>
+      projects.map((project) => {
+        const p = project.toJSON(); // includes virtuals
+        p.progressPercentage = Math.min(
+          Math.round((p.raisedAmount / p.goalAmount) * 100),
+          100
+        );
+        return p;
+      });
+
+    const formattedOngoing = formatProjects(ongoingProjects);
+    const formattedCompleted = formatProjects(completedProjects);
+
+    // If request wants HTML (browser), render the Pug view
+    if (req.accepts("html")) {
+      return res.render("projects", {
+        ongoingProjects: formattedOngoing,
+        completedProjects: formattedCompleted,
+      });
+    }
+
+    // Otherwise return JSON (API)
     res.status(200).json({
       status: "success",
       results: {
-        ongoing: ongoingProjects.length,
-        completed: completedProjects.length,
+        ongoing: formattedOngoing.length,
+        completed: formattedCompleted.length,
       },
       data: {
-        ongoingProjects,
-        completedProjects,
+        ongoingProjects: formattedOngoing,
+        completedProjects: formattedCompleted,
       },
     });
   } catch (err) {
@@ -157,3 +180,4 @@ exports.countProjects = async (req, res) => {
     });
   }
 };
+

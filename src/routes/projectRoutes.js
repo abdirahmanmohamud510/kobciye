@@ -15,6 +15,15 @@ router
     projectController.createProject
   );
 
+router
+  .route("/createProject")
+  .post(
+    protect,
+    restrictTo("admin"),
+    upload.single("image"),
+    projectController.createProject
+  );
+
 router.get(
   "/countProjects",
   protect,
