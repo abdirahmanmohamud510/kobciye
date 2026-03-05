@@ -6,9 +6,20 @@ const projectRoutes = require("./routes/projectRoutes");
 const newsRoutes = require("./routes/newsRoutes");
 const donationRoutes = require("./routes/donationRoutes");
 const viewsRoutes = require("./routes/viewsRoutes");
-const contactRoutes = require('./routes/contactRoutes');
+const contactRoutes = require("./routes/contactRoutes");
 const membersRoutes = require("./routes/membersRoutes");
+const mongoSanitize = require("express-mongo-sanitize");
+const xss = require("xss-clean");
+const helmet = require("helmet");
+const hpp = require("hpp");
+const slowDown = require("express-slow-down");
 
+//  set speed limiter
+const speedLimiter = slowDown({
+  windowMs: 15 * 60 * 1000,
+  delayAfter: 30,
+  delayMs: (used) => (used - 30) * 100,
+});
 const app = express();
 // set the application pug engine
 app.set("view engine", "pug");
@@ -19,17 +30,19 @@ app.use(express.static(path.join(__dirname, "views/public")));
 
 // Middlewares
 app.use(cors());
-app.use(express.json());
-app.use(
-  "/uploads", 
-  express.static(path.join(__dirname, "..", "uploads"))
-)
+app.use(helmet());
+app.use(express.json({ limit: "10kb" }));
+app.use(mongoSanitize());
+app.use(xss());
+app.use(hpp());
+app.use("/api", speedLimiter)
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/donations", donationRoutes);
 app.use("/", viewsRoutes);
-app.use('/api/contact', contactRoutes);
+app.use("/api/contact", contactRoutes);
 app.use("/api/members", membersRoutes);
 
 app.use((err, req, res, next) => {

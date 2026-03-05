@@ -109,7 +109,33 @@ header.active {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   background: var(--white);
 }
+/* ============================================================
+   LOGO
+============================================================ */
 
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  height: 62px;
+  width: 62px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--white);
+  /* thin ring that matches the logo's own circle border */
+  box-shadow: 0 0 0 2px rgba(192, 135, 63, 0.25), 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease;
+}
+
+.logo:hover .logo-img {
+  transform: scale(1.07) rotate(3deg);
+  box-shadow: 0 0 0 3px rgba(192, 135, 63, 0.45), 0 8px 22px rgba(0, 0, 0, 0.15);
+}
 .header-btns {
   display: flex;
   gap: 1rem;
@@ -247,7 +273,7 @@ header.active {
 }
 
 /* ------ project scroll btns ----*/
-.ps-right{
+.ps-right {
   position: absolute;
   right: 10px;
   top: 0;
@@ -393,7 +419,7 @@ header.active {
   transform: translateY(0);
 }
 
-.ps-right{
+.ps-right {
   position: absolute;
 }
 
@@ -1367,7 +1393,11 @@ footer {
   header.active {
     background: #2886f1;
   }
-
+  .logo-img {
+    background: var(--white);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6),
+      0 4px 14px rgba(0, 0, 0, 0.2);
+  }
   nav {
     position: fixed;
     top: 80px;

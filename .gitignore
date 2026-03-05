@@ -137,3 +137,11 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+# Environment
+.env
+
+# Uploads (use Cloudinary in production)
+uploads/
+
+# OS files
+.DS_Store

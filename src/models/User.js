@@ -26,6 +26,8 @@ const userSchema = new mongoose.Schema(
     },
     passwordResetOTP: { type: String, select: false },
     passwordResetOTPExpires: { type: Date, select: false },
+    passwordResetToken:      { type: String, select: false }, 
+    passwordResetExpires:    { type: Date,   select: false },
   },
 
   { timestamps: true }

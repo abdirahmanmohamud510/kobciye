@@ -1,5 +1,6 @@
 header
-  .logo
+  a.logo(href="/")
+    img.logo-img(src="/images/logo.jpeg" alt="Kobciye Foundation")
   .navigation-btn
     i.fa-solid.fa-bars
   nav
@@ -74,7 +75,6 @@ header
             button.filter-btn(data-filter="success") Completed
             button.filter-btn(data-filter="pending") Pending
         
-        //- This will be populated dynamically
         .donations-list
           .loading-state
             i.fa-solid.fa-spinner.fa-spin

@@ -24,7 +24,7 @@ exports.getHomePage = async (req, res) => {
 exports.getLogin = async (req, res) => {
   try {
     res.render("pages/login", {
-      title: "Home page",
+      title: "login page",
     });
   } catch (err) {
     res.status(500).json({
@@ -36,7 +36,7 @@ exports.getLogin = async (req, res) => {
 exports.getSignup = async (req, res) => {
   try {
     res.render("pages/signup", {
-      title: "Home page",
+      title: "signup page",
     });
   } catch (err) {
     res.status(500).json({
@@ -49,7 +49,7 @@ exports.getAbout = async (req, res) => {
   try {
     const members = await Members.find().sort({ createdAt: -1 });
     res.render("pages/about", {
-      title: "Home page",
+      title: "about page",
       activePage: "about",
       members,
     });
@@ -91,7 +91,7 @@ exports.getBlog = async (req, res) => {
   try {
     const news = await News.find();
     res.render("pages/blog", {
-      title: "Home page",
+      title: "blog page",
       activePage: "blog",
       news,
     });
@@ -123,7 +123,7 @@ exports.getBlogModal = async (req, res) => {
 exports.getContacts = async (req, res) => {
   try {
     res.render("pages/contact", {
-      title: "Home page",
+      title: "contact page",
       activePage: "contact",
     });
   } catch (err) {

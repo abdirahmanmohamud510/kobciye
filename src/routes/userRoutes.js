@@ -18,12 +18,19 @@ const signupLimiter = rateLimit({
   message: "Too many accounts created from this IP.",
 });
 
+const otpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,                    // only 5 attempts per 15 min — OTP is very sensitive
+  message: "Too many attempts. Please try again later.",
+});
+
 // Auth routes
 router.post("/signup", signupLimiter, authController.signup);
 router.post("/login", loginLimiter, authController.login);
 // Password reset
-router.post("/send-otp", userController.sendOTP);
-router.post("/verify-otp", userController.verifyOTP);
+router.post("/send-otp", otpLimiter, userController.sendOTP);
+router.post("/verify-otp", otpLimiter, userController.verifyOTP);
+router.post("/reset-password/:token", otpLimiter, userController.resetPassword);
 
 // Logged in users
 router.get("/me", protect, userController.getMe);
