@@ -1,6 +1,10 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const xss = require("xss");
+const helmet = require("helmet");
+const hpp = require("hpp");
+const slowDown = require("express-slow-down");
 
 // ── Route imports ──────────────────────────────────────────
 const userRoutes = require("./routes/userRoutes");
@@ -11,24 +15,9 @@ const viewsRoutes = require("./routes/viewsRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const membersRoutes = require("./routes/membersRoutes");
 
-// ── Security imports ───────────────────────────────────────
-const mongoSanitize = require("express-mongo-sanitize"); // blocks NoSQL injection
-const xss = require("xss-clean");                        // blocks XSS script injection
-const helmet = require("helmet");                        // sets secure HTTP headers
-const hpp = require("hpp");                              // blocks HTTP parameter pollution
-const slowDown = require("express-slow-down");           // slows down repeated requests
-
 // ============================================================
-// SPEED LIMITER
-// After 30 requests in 15 min, each extra request is delayed
-// by +100ms — makes automated attack scripts crawl to a halt
+// APP INIT
 // ============================================================
-const speedLimiter = slowDown({
-  windowMs: 15 * 60 * 1000, // 15 minute window
-  delayAfter: 30,            // start delaying after 30 requests
-  delayMs: (used) => (used - 30) * 100, // +100ms per request above 30
-});
-
 const app = express();
 
 // ============================================================
@@ -36,38 +25,74 @@ const app = express();
 // ============================================================
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
-
-// ── Serve static files (css, js, images) ──────────────────
 app.use(express.static(path.join(__dirname, "views/public")));
 
 // ============================================================
-// SECURITY MIDDLEWARES
-// Order matters — these run on every request before routes
+// SECURITY MIDDLEWARES — order matters
 // ============================================================
 
-// Sets secure response headers — must be first
-// Blocks: clickjacking, MIME sniffing, info leakage, forces HTTPS
+// 1. Helmet — sets secure HTTP response headers
+//    Blocks: clickjacking, MIME sniffing, info leakage, forces HTTPS
 app.use(cors());
 app.use(helmet());
 
-// Limits request body to 10kb — prevents payload DoS attacks
-// where attacker sends huge JSON to crash/slow the server
+// 2. Body parser — limit 10kb prevents payload DoS attacks
 app.use(express.json({ limit: "10kb" }));
 
-// Strips $ and . from req.body/params — blocks NoSQL injection
-// e.g. { "email": { "$gt": "" } } would bypass password checks
-app.use(mongoSanitize());
+// 3. NoSQL injection protection — Express 5 compatible
+//    Strips keys starting with $ or containing . from req.body/params
+//    Blocks: { "email": { "$gt": "" } } login bypass attacks
+app.use((req, res, next) => {
+  const sanitize = (obj) => {
+    if (obj && typeof obj === "object") {
+      Object.keys(obj).forEach((key) => {
+        if (key.startsWith("$") || key.includes(".")) {
+          delete obj[key];
+        } else {
+          sanitize(obj[key]);
+        }
+      });
+    }
+  };
+  if (req.body) sanitize(req.body);
+  if (req.params) sanitize(req.params);
+  // skip req.query — read-only in Express 5
+  next();
+});
 
-// Sanitizes HTML tags from user input — blocks stored XSS
-// e.g. <script>steal(document.cookie)</script> saved to DB
-app.use(xss());
+// 4. XSS protection — Express 5 compatible
+//    Sanitizes HTML tags from string values in req.body/params
+//    Blocks: <script>steal(document.cookie)</script> saved to DB
+app.use((req, res, next) => {
+  const sanitize = (obj) => {
+    if (obj && typeof obj === "object") {
+      Object.keys(obj).forEach((key) => {
+        if (typeof obj[key] === "string") {
+          obj[key] = xss(obj[key]);
+        } else if (typeof obj[key] === "object") {
+          sanitize(obj[key]);
+        }
+      });
+    }
+  };
+  if (req.body) sanitize(req.body);
+  if (req.params) sanitize(req.params);
+  // skip req.query — read-only in Express 5
+  next();
+});
 
-// Keeps only the last value of duplicate query params
-// blocks: ?role=user&role=admin crashing your string methods
+// 5. HPP — blocks HTTP parameter pollution
+//    Blocks: ?role=user&role=admin crashing your string methods
 app.use(hpp());
 
-// Applies speed limiter to all /api routes only
-// legitimate users won't notice, attack scripts slow to a halt
+// 6. Speed limiter — applies to all /api routes
+//    After 30 requests in 15 min, each extra request delayed +100ms
+//    Legitimate users won't notice, attack scripts crawl to a halt
+const speedLimiter = slowDown({
+  windowMs: 15 * 60 * 1000,
+  delayAfter: 30,
+  delayMs: (used) => (used - 30) * 100,
+});
 app.use("/api", speedLimiter);
 
 // ── Serve uploaded files (images etc.) ────────────────────
@@ -87,17 +112,15 @@ app.use("/", viewsRoutes); // views last — catches all unmatched GET routes
 // ============================================================
 // GLOBAL ERROR HANDLER
 // Catches any error passed via next(err) from any route
+// Never leaks stack traces in production
 // ============================================================
 app.use((err, req, res, next) => {
   console.error("Global error:", err);
-  res.status(500).send("Something broke!");
-});
-
-// ── Health check route ─────────────────────────────────────
-app.get("/api/projects", (req, res) => {
-  res.status(200).json({
-    status: "success",
-    message: "Charity platform Api is Running!!",
+  res.status(err.statusCode || 500).json({
+    status: "error",
+    message: process.env.NODE_ENV === "production"
+      ? "Something went wrong"
+      : err.message,
   });
 });
 
