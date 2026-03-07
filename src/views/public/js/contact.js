@@ -1,9 +1,18 @@
-// Contact Form Submission
-const contactForm = document.getElementById("contactForm");
-const messageModal = document.getElementById("messageModal");
-const successMessage = document.getElementById("successMessage");
-const errorMessage = document.getElementById("errorMessage");
+/* ============================================================
+   contact.js
+   Handles: Contact form submission only
+   Used on: /contact page
+   Pug file: views/contact.pug
+   ============================================================ */
 
+/* ── DOM References ──────────────────────────────────────── */
+const contactForm = document.getElementById("contactForm");
+const contactMessageModal = document.getElementById("contactMessageModal");
+// RENAMED: was "successMessage" in old code — fixed to match Pug id #contactSuccessMessage
+const contactSuccessMessage = document.getElementById("contactSuccessMessage");
+const contactErrorMessage = document.getElementById("contactErrorMessage");
+
+/* ── Contact Form Submit ─────────────────────────────────── */
 contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -19,90 +28,55 @@ contactForm?.addEventListener("submit", async (e) => {
   submitBtn.textContent = "Sending...";
   submitBtn.disabled = true;
 
+  // Reset modal state before every submission
+  contactSuccessMessage.style.display = "none";
+  contactErrorMessage.style.display = "none";
+  contactMessageModal.style.display = "none";
+
   try {
     const response = await fetch("/api/contact/submit", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
 
-    const data = await response.json();
+    await response.json();
 
     if (response.ok) {
-      messageModal.style.display = "flex";
-      errorMessage.style.display = "none";
-      successMessage.style.display = "flex";
+      contactSuccessMessage.style.display = "flex";
+      contactErrorMessage.style.display = "none";
+      contactMessageModal.style.display = "flex";
       contactForm.reset();
     } else {
-      messageModal.style.display = "flex";
-      successMessage.style.display = "none";
-      errorMessage.style.display = "flex";
+      contactSuccessMessage.style.display = "none";
+      contactErrorMessage.style.display = "flex";
+      contactMessageModal.style.display = "flex";
     }
   } catch (error) {
     console.error("Contact form error:", error);
-    messageModal.style.display = "flex";
-    errorMessage.style.display = "flex";
+    contactSuccessMessage.style.display = "none";
+    contactErrorMessage.style.display = "flex";
+    contactMessageModal.style.display = "flex";
   } finally {
     submitBtn.textContent = originalText;
     submitBtn.disabled = false;
   }
 });
 
-// Newsletter Subscription
-const newsletterForm = document.getElementById("newsletterForm");
-const newsletterModal = document.getElementById("newsletterModal");
-const newsletterSuccess = document.getElementById("newsletterSuccess");
-const newsletterError = document.getElementById("newsletterError");
-
-newsletterForm?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const email = document.getElementById("newsletter-email").value;
-
-  const submitBtn = newsletterForm.querySelector('button[type="submit"]');
-  const originalHTML = submitBtn.innerHTML;
-  submitBtn.innerHTML =
-    '<i class="fa-solid fa-spinner fa-spin"></i> <span>Subscribing...</span>';
-  submitBtn.disabled = true;
-
-  try {
-    const response = await fetch("/api/contact/newsletter/subscribe", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email }),
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      newsletterModal.style.display = "flex";
-      newsletterSuccess.style.display = "flex";
-      newsletterForm.reset();
-    } else {
-      alert(data.message || "Subscription failed");
-    }
-  } catch (error) {
-    console.error("Newsletter subscription error:", error);
-    newsletterModal.style.display = "flex";
-    newsletterError.style.display = "flex";
-  } finally {
-    submitBtn.innerHTML = originalHTML;
-    submitBtn.disabled = false;
+/* ── Close Modal on Backdrop Click ──────────────────────── */
+contactMessageModal?.addEventListener("click", (e) => {
+  if (e.target === contactMessageModal) {
+    contactMessageModal.style.display = "none";
+    contactSuccessMessage.style.display = "none";
+    contactErrorMessage.style.display = "none";
   }
 });
 
-// Close modals
-document.querySelectorAll(".ok-btn").forEach((btn) => {
+/* ── Close Modal on OK Button ───────────────────────────── */
+document.querySelectorAll("#contactMessageModal .ok-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    messageModal.style.display = "none";
-    newsletterModal.style.display = "none";
-    successMessage.style.display = "none";
-    errorMessage.style.display = "none";
-    newsletterSuccess.style.display = "none";
-    newsletterError.style.display = "none";
+    contactMessageModal.style.display = "none";
+    contactSuccessMessage.style.display = "none";
+    contactErrorMessage.style.display = "none";
   });
 });

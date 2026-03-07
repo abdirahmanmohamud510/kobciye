@@ -4,22 +4,22 @@ body
   include ../partials/_navbar
 
   block content
-    //- HERO SECTION
+
     section.hero.projects-hero
       .hero-content.projects-hero-content
         .hero-txt
           h1 Our Projects
           h3 See how we are transforming lives through impactful initiatives
-    
-    //- PROJECTS SECTION
+
     section.projects-section
       .section-header
         span.section-eyebrow Our Work
-    
+
       .section-divider
         .divider-line
         .divider-label Ongoing Missions
         .divider-line
+
       .projects-container
         if ongoingProjects.length > 0
           each project in ongoingProjects
@@ -37,7 +37,6 @@ body
                     p.goal-amount 🎯 KSh #{project.goalAmount.toLocaleString()}
                     p.raised-amount 💰 KSh #{project.raisedAmount.toLocaleString()}
                   p.progress-percentage= `${project.progressPercentage}% Funded`
-                //- Pass project ID so JS can target the right card
                 a.donate-btn(href="/payment" data-project-id=`${project._id}`) Donate Now →
         else
           p.empty-state No active projects available.
@@ -68,10 +67,6 @@ body
         else
           p.empty-state No completed projects available.
 
-    
-
-
-    //- TESTIMONIALS
     section.testimonials
       .section-divider
         .divider-line
@@ -87,7 +82,6 @@ body
           p "Volunteering here taught me the value of giving back."
           h3 — John, Volunteer
 
-    //- IMPACTS
     .section-divider
       .divider-label Our Impact
     section.impact-stats
@@ -107,7 +101,6 @@ body
         h2 500+
         p Volunteers Engaged
 
-    //- CALL ON ACTION
     section.get-involved
       h1 Get Involved
       p Join us in making a real difference in people's lives. Your support matters.

@@ -54,7 +54,7 @@ exports.updatePassword = async (req, res) => {
       return res.status(400).json({ message: "Password must be at least 8 characters" });
 
     const user = await User.findById(req.user._id).select("+password");
-    const isCorrect = await bcrypt.compare(currentPassword, user.password); // ← fixed: bcrypt not bycrpt
+    const isCorrect = await bcrypt.compare(currentPassword, user.password);
     if (!isCorrect)
       return res.status(401).json({ message: "Current password is incorrect" });
 

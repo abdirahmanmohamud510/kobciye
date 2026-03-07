@@ -4,32 +4,26 @@ body
   include ../partials/_navbar
 
   block content
-    //- HERO
+
     section.contact-hero.hero
       .hero-content.contact-hero-content
         .hero-txt
           h1 Get in Touch
           p Your voice matters. Reach out and be part of the change with Kobciye Foundation.
 
-    //- CONTACT SECTION
     section.contact-section
       section.contacts-section
         .contacts-container
-          //- Phone Card
           .contact-card
             i.fa-solid.fa-phone
             h3 Call Us
             p +254 700 000 000
             p +254 701 111 111
-
-          //- Email Card
           .contact-card
             i.fa-solid.fa-envelope
             h3 Email Us
             p info@kobciye.org
             p support@kobciye.org
-
-          //- Location Card
           .contact-card
             i.fa-solid.fa-location-dot
             h3 Our Office
@@ -39,36 +33,29 @@ body
         .input-box
           label(for="name") Full Name
           input(type="text" id="name" name="name" placeholder="Your full name" required)
-
         .input-box
           label(for="email") Email Address
           input(type="email" id="email" name="email" placeholder="your@email.com" required)
-
         .input-box
           label(for="subject") Subject
           input(type="text" id="subject" name="subject" placeholder="Subject" required)
-
         .input-box
           label(for="message") Message
           textarea(id="message" name="message" rows="6" placeholder="Write your message here..." required)
-
         button.contact-btn(type="submit") Send Message
 
-    //- SUCCESS/ERROR MESSAGES
-    .message-modal#messageModal
-      .message-content.success#successMessage
+    .message-modal#contactMessageModal
+      .message-content.success#contactSuccessMessage
         i.fa-solid.fa-circle-check
         h2 Message Sent!
         p We've received your message and will get back to you soon.
         button.ok-btn OK
-
-      .message-content.error#errorMessage
+      .message-content.error#contactErrorMessage
         i.fa-solid.fa-circle-xmark
         h2 Message Failed
         p Something went wrong. Please try again.
         button.ok-btn OK
 
-    //- TESTIMONIALS
     section.testimonials
       .section-divider
         .divider-line
@@ -84,7 +71,6 @@ body
           p "Volunteering here taught me the value of giving back."
           h3 — John, Volunteer
 
-    //- IMPACTS
     .section-divider
       .divider-label Our Impact
     section.impact-stats
@@ -104,14 +90,11 @@ body
         h2 500+
         p Volunteers Engaged
 
-    //- CALL ON ACTION
     section.get-involved
       h1 Get Involved
       p Join us in making a real difference in people's lives. Your support matters.
       a.get-involved-btn(href="/payment") Get Involved
 
-
   include ../partials/_footer
-  
   script(src="/js/main.js")
   script(src="/js/contact.js")

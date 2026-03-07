@@ -8,16 +8,16 @@ exports.getHomePage = async (req, res) => {
   try {
     const ongoingProjects = await Project.find({ status: "active" }).limit(6);
     const members = await Members.find().sort({ createdAt: -1 });
+    const latestNews = await News.find().sort({ createdAt: -1 }).limit(3); // add this
     res.render("pages/index", {
       title: "Home page",
       activePage: "home",
       ongoingProjects,
       members,
+      latestNews,
     });
   } catch (err) {
-    res.status(500).json({
-      message: err.message,
-    });
+    res.status(500).json({ message: err.message });
   }
 };
 
@@ -62,8 +62,12 @@ exports.getAbout = async (req, res) => {
 
 exports.getProjects = async (req, res) => {
   try {
-    const ongoingProjects = await Project.find({ status: "active" }).populate("createdBy");
-    const completedProjects = await Project.find({ status: "completed" }).populate("createdBy");
+    const ongoingProjects = await Project.find({ status: "active" }).populate(
+      "createdBy"
+    );
+    const completedProjects = await Project.find({
+      status: "completed",
+    }).populate("createdBy");
 
     const formatProjects = (projects) =>
       projects.map((project) => {

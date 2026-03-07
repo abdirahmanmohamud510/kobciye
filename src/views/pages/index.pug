@@ -48,6 +48,7 @@ body
         button.project-scroll-btn.ps-right
           i.fa-solid.fa-chevron-right
 
+    //- TEAM SECTION
     section.team
       .section-divider
         .divider-line
@@ -72,6 +73,43 @@ body
 
         button.scroll-btn.right
           i.fa-solid.fa-chevron-right
+
+    //- LATEST NEWS SECTION
+    section.home-news-section
+      .section-divider
+        .divider-line
+        .divider-label Latest News
+        .divider-line
+
+      if latestNews && latestNews.length > 0
+        .home-news-grid
+          each article, index in latestNews
+            article.home-news-card(class=index === 0 ? 'featured' : '')
+              .home-news-img-wrapper
+                img.home-news-img(
+                  src=article.image ? `/uploads/news/${article.image}` : "/images/placeholder.jpg"
+                  alt=article.title
+                )
+                span.home-news-tag News
+              .home-news-body
+                .home-news-meta
+                  i.fa-solid.fa-calendar-days
+                  time= article.createdAt ? new Date(article.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''
+                h3.home-news-title= article.title
+                p.home-news-excerpt= article.content ? article.content.substring(0, index === 0 ? 180 : 100) + '...' : ''
+                a.home-news-readmore(href=`/blog/${article._id}`)
+                  span Read More
+                  i.fa-solid.fa-arrow-right
+      else
+        .empty-state
+          i.fa-solid.fa-newspaper
+          p No news articles yet
+          a.get-involved-btn(href="/blog") Visit Blog
+
+      .home-news-footer
+        a.view-all-news-btn(href="/blog")
+          i.fa-solid.fa-newspaper
+          span View All News
 
     //- TESTIMONIALS
     section.testimonials

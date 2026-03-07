@@ -608,7 +608,7 @@ document.querySelector("#changePassword .save-btn")?.addEventListener("click", a
   }
 
   try {
-    const res = await fetch(`${API}/api/users/me/password`, {
+    const res = await fetch(`/api/users/me/password`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

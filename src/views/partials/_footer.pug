@@ -1,5 +1,6 @@
 footer
   .footer-content
+
     .office
       h2 Our Office
       p
@@ -53,18 +54,17 @@ footer
       span |
       a(href="/terms") Terms of Service
 
-//- Newsletter Success/Error Modal (reuse from contact page or create new)
+//- Newsletter modal — overlays full page
 .message-modal#footerNewsletterModal
   .message-content.success#footerNewsletterSuccess
     i.fa-solid.fa-circle-check
     h2 Subscribed Successfully!
     p Thank you for subscribing to our newsletter.
     button.ok-btn OK
-
   .message-content.error#footerNewsletterError
     i.fa-solid.fa-circle-xmark
     h2 Subscription Failed
     p Something went wrong. Please try again.
     button.ok-btn OK
-  script(src="/js/footer.js")
 
+script(src="/js/footer.js")
